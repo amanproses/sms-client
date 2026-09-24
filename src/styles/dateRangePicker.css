@@ -1,0 +1,172 @@
+/* Custom styles for react-date-range */
+.rdrCalendarWrapper {
+  border-radius: 8px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+.rdrDateRangeWrapper {
+  border-radius: 8px !important;
+}
+
+.rdrDateDisplayWrapper {
+  background-color: #f9fafb !important;
+  border-radius: 6px !important;
+  margin-bottom: 8px !important;
+}
+
+.rdrDateDisplay {
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  border-radius: 6px !important;
+  background-color: #f9fafb !important;
+}
+
+.rdrDateDisplayItem {
+  border-radius: 4px !important;
+  background-color: white !important;
+  border: 1px solid #d1d5db !important;
+  color: #374151 !important;
+  font-size: 14px !important;
+}
+
+.rdrDateDisplayItem input {
+  color: #374151 !important;
+  font-weight: 500 !important;
+}
+
+.rdrMonthAndYearWrapper {
+  padding: 12px !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.rdrMonthAndYearPickers select {
+  border: 1px solid #d1d5db !important;
+  border-radius: 4px !important;
+  padding: 4px 8px !important;
+  background-color: white !important;
+  color: #374151 !important;
+}
+
+.rdrWeekDaysNames {
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.rdrWeekDay {
+  color: #6b7280 !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+}
+
+.rdrDay {
+  border-radius: 4px !important;
+}
+
+.rdrDayNumber {
+  font-weight: 400 !important;
+  color: #374151 !important;
+}
+
+.rdrDayToday .rdrDayNumber:after {
+  background: #3b82f6 !important;
+}
+
+.rdrDayInRange {
+  background-color: #dbeafe !important;
+  color: #1e40af !important;
+}
+
+.rdrDayStartEdge,
+.rdrDayEndEdge {
+  background-color: #3b82f6 !important;
+  color: white !important;
+}
+
+.rdrDayStartEdge .rdrDayNumber,
+.rdrDayEndEdge .rdrDayNumber {
+  color: white !important;
+}
+
+.rdrDayHovered {
+  background-color: #f3f4f6 !important;
+}
+
+.rdrDayPassive .rdrDayNumber {
+  color: #d1d5db !important;
+}
+
+.rdrMonthPicker select,
+.rdrYearPicker select {
+  appearance: none !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e") !important;
+  background-position: right 8px center !important;
+  background-repeat: no-repeat !important;
+  background-size: 16px 16px !important;
+  padding-right: 32px !important;
+}
+
+.rdrNextPrevButton {
+  background-color: #f9fafb !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 4px !important;
+  color: #6b7280 !important;
+}
+
+.rdrNextPrevButton:hover {
+  background-color: #f3f4f6 !important;
+  color: #374151 !important;
+}
+
+.rdrPprevButton i,
+.rdrNextButton i {
+  border-color: #6b7280 !important;
+}
+
+/* Custom placeholder styling */
+.placeholder-style {
+  color: #9ca3af !important;
+  font-style: italic;
+}
+
+/* Date range input styling */
+.date-range-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: white;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.date-range-input:hover {
+  border-color: #3b82f6;
+}
+
+.date-range-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.date-range-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.date-separator {
+  color: #d1d5db;
+  font-weight: 300;
+}
+
+.calendar-icon {
+  color: #9ca3af;
+  width: 20px;
+  height: 20px;
+}
