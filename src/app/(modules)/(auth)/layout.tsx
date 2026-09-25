@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
 import React, { useEffect } from "react";
-import boatImage from '../../../../public/boatImage.png'
+import boatImage from "../../../../public/boatImage.png";
 import MainLayout from "./main-layout";
 
 export default function AuthLayout({
@@ -9,10 +9,9 @@ export default function AuthLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
   useEffect(() => {
     const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
+      "(prefers-color-scheme: dark)",
     ).matches;
     if (prefersDark) {
       document.documentElement.setAttribute("data-theme", "dark");
@@ -24,12 +23,10 @@ export default function AuthLayout({
   return (
     // <div
     //   className="flex justify-center items-center min-h-screen bg-[url('/bg.png')] bg-no-repeat bg-cover bg-[position:Right_bottom] xl:bg-[length:120%]"
-    //   data-theme="light"      
+    //   data-theme="light"
     // >
     //   {children}
     // </div>
-    <MainLayout >
-      {children}
-      </MainLayout>
+    <MainLayout>{children}</MainLayout>
   );
 }

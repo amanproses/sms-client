@@ -5,15 +5,15 @@ import { usePageTitle } from "@/context/pageTitleContext";
 import dynamic from "next/dynamic";
 import WithAuth from "@/app/HOC/withAuth";
 
-const Page = dynamic(() => import("@/components/request-management/index"));
+const Page = dynamic(() => import("@/components/classes-sections/index"));
 
-function RequestReceived(props: any) {
+function ClassesSections(props: any) {
   const { setTitle } = usePageTitle();
 
   useEffect(() => {
-    setTitle("Request Management");
+    setTitle("Classes & Sections");
   }, [setTitle]);
   return <Page {...props} />;
 }
 
-export default WithAuth(RequestReceived);
+export default WithAuth(ClassesSections);

@@ -89,10 +89,10 @@ export const phoneRegExp = /^\d{10}$/;
 export const phoneReg12DegExp = /^\d{12}$/;
 
 export const ROLE: any = {
-  SUPER_ADMIN: 1,
-  ADMIN: 2,
-  ORGANIZATION: 3,
-  INDIVIDUAL: 4,
+  School: 1,
+  Teacher: 2,
+  Student: 3,
+  Parent: 4,
 };
 
 export const getDashboardPeriodList = [
@@ -127,7 +127,6 @@ export const DEAL_STATUS = {
   Deal_Cancelled: "Cancelled",
   Declined: "Declined",
 };
-
 
 export const KYC_STATUS = {
   Submitted: "Submitted",

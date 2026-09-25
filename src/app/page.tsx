@@ -20,7 +20,7 @@ export default function Home() {
 
   useEffect(() => {
     const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
+      "(prefers-color-scheme: dark)",
     ).matches;
     if (prefersDark) {
       document.documentElement.setAttribute("data-theme", "dark");
@@ -29,12 +29,13 @@ export default function Home() {
     }
   }, []);
 
-
   return (
     <>
       <div className="flex h-screen w-screen bg-white" data-theme="light">
         {/* for web */}
-        {((user?.roleId === ROLE.SUPER_ADMIN || user?.roleId === ROLE.ADMIN) || user?.KYCStatus === "Approved") && (
+        {(user?.roleId === ROLE.SUPER_ADMIN ||
+          user?.roleId === ROLE.ADMIN ||
+          user?.KYCStatus === "Approved") && (
           <>
             <div
               className={`hidden lg:block transition-all duration-300 ease-in-out ${
@@ -63,6 +64,7 @@ export default function Home() {
         {/* <main className="flex-1 overflow-y-auto xl:px-0 bg-pageBackground rounded-l-3xl min-h-[calc(100vh-0px)]"> */}
         <main
           className="flex flex-col flex-1 overflow-hidden bg-pageBackground bg-no-repeat"
+          suppressHydrationWarning
           style={{
             backgroundImage: `url(${publicPathName}/ringbg.png)`,
             backgroundSize: "300px",

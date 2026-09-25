@@ -32,7 +32,7 @@ function AuthLayoutContent({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
+      "(prefers-color-scheme: dark)",
     ).matches;
     if (prefersDark) {
       document.documentElement.setAttribute("data-theme", "dark");
@@ -50,9 +50,7 @@ function AuthLayoutContent({ children }: { children: React.ReactNode }) {
   return (
     <div className={`flex h-screen w-screen   bg-white `} data-theme="light">
       {/* for web */}
-      {(user?.roleId === ROLE.SUPER_ADMIN ||
-        user?.roleId === ROLE.ADMIN ||
-        user?.KYCStatus === "Approved") && (
+      {user?.roleId === ROLE.ADMIN && (
         <>
           <div
             className={`hidden lg:block transition-all duration-300 ease-in-out  ${
@@ -81,11 +79,11 @@ function AuthLayoutContent({ children }: { children: React.ReactNode }) {
       {/* <main className="flex flex-col flex-1 overflow-hidden bg-mainbackground rounded-lg lg:rounded-l-3xl"> */}
       <main
         className="flex flex-col flex-1 overflow-hidden bg-pageBackground bg-no-repeat"
+        suppressHydrationWarning
         style={{
           backgroundImage: `url(${publicPathName}/ringbg.png)`,
           backgroundSize: "300px",
           backgroundPosition: "110% -120px",
-          
         }}
       >
         <Header
@@ -103,14 +101,10 @@ function AuthLayoutContent({ children }: { children: React.ReactNode }) {
           }}
         >
           {/* <div className="flex-1 overflow-y-auto xl:px-6 py-0 bg-pageBackground"> */}
-          <div className={`rounded-2xl min-h-[calc(100vh-100px)] ${!sidebarCollapsed ? "ml-4" : "ml-0"}  bg-pageBackground`}>
-            {!mounted ? (
-              <FullPageLoader isVisible={true} />
-            ): (
-              <>
-            {children
-            }</>
-            )}
+          <div
+            className={`rounded-2xl min-h-[calc(100vh-100px)] ${!sidebarCollapsed ? "ml-4" : "ml-0"}  bg-pageBackground`}
+          >
+            {!mounted ? <FullPageLoader isVisible={true} /> : <>{children}</>}
           </div>
         </div>
       </main>

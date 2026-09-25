@@ -29,7 +29,7 @@ const UserGrid = () => {
       fieldName: "userType",
       formatter: (data: any) => (
         <div className="flex items-center gap-2">
-          <span>{data.userType}</span>
+          <span>{data?.userType}</span>
         </div>
       ),
       sorting: false,
@@ -41,7 +41,7 @@ const UserGrid = () => {
       name: "Submitted",
       fieldName: "createdAt",
       formatter: (data: any) => (
-        <span>{data.createdAt ? formatDate(data.createdAt , "d-m-y") : ""}</span>
+        <span>{data.createdAt ? formatDate(data.createdAt, "d-m-y") : ""}</span>
       ),
       sorting: false,
       filter: false,

@@ -63,10 +63,10 @@ function ChangePassword() {
   const router = useRouter();
 
   const [passwordType, setpasswordType] = useState<"text" | "password">(
-    "password"
+    "password",
   );
   const [newpasswordType, setnewpasswordType] = useState<"text" | "password">(
-    "password"
+    "password",
   );
   const [confirmpasswordType, setconfirmpasswordType] = useState<
     "text" | "password"
@@ -95,7 +95,6 @@ function ChangePassword() {
         removeLS(NOTIFICATION_COUNT);
         remove_All_LS();
         socketService.disconnect();
-
       }
     } catch (error) {
       setLoading(false);

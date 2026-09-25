@@ -44,7 +44,7 @@ interface ChatContextType {
     roomId: string,
     receiverId: string,
     message: string,
-    bodyType?: "text" | "image" | "file"
+    bodyType?: "text" | "image" | "file",
   ) => void;
   joinRoom: (roomId: string) => void;
   leaveRoom: (roomId: string) => void;
@@ -55,7 +55,7 @@ interface ChatContextType {
   requesterCount: any;
   sendTyping: (roomId: string, isTyping: boolean) => void;
   loadChatHistory: (roomId: string) => Promise<void>;
-  setChatRooms: any
+  setChatRooms: any;
   setMessages: React.Dispatch<
     React.SetStateAction<{ [roomId: string]: Message[] }>
   >;
@@ -78,7 +78,7 @@ interface ChatProviderProps {
 export const ChatProvider: React.FC<ChatProviderProps> = ({ children }) => {
   const [messages, setMessages] = useState<{ [roomId: string]: Message[] }>({});
   const [chatRooms, setChatRooms] = useState<{ [roomId: string]: ChatRoom }>(
-    {}
+    {},
   );
   const [requesterCount, setRequesterCount] = useState<any>({});
   const [onlineUsers, setOnlineUsers] = useState<any>([]);
@@ -91,8 +91,8 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({ children }) => {
   // 1️⃣ Connect to socket on user login
   useEffect(() => {
     if (user?.id) {
-      socketService.connect(user.id.toString());
-      setupSocketListeners(); // Setup other listeners (online users, etc)
+      // socketService.connect(user.id.toString());
+      // setupSocketListeners(); // Setup other listeners (online users, etc)
 
       // Check connection status
       const checkConnection = setInterval(() => {
@@ -118,7 +118,6 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({ children }) => {
         };
       });
 
-
       // Update chat list
       setChatRooms((prev) => {
         const existingRoom = prev[data.roomId] || {
@@ -134,9 +133,7 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({ children }) => {
             ...existingRoom,
             lastMessage: data,
             unreadCount:
-              currentRoomId == data.roomId
-                ? 0
-                : existingRoom.unreadCount + 1,
+              currentRoomId == data.roomId ? 0 : existingRoom.unreadCount + 1,
           },
         };
       });
@@ -147,17 +144,14 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({ children }) => {
           unreadCount: 0,
         };
 
-        return ({
+        return {
           ...prev,
           [data.roomId]: {
             ...existingRoom,
             lastMessage: data.lastMessage,
-            unreadCount:
-              currentRoomId == data.roomId
-                ? 0
-                : data.count,
+            unreadCount: currentRoomId == data.roomId ? 0 : data.count,
           },
-        });
+        };
       });
     });
     socketService.onRequesterCount((data: any) => {
@@ -171,11 +165,8 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({ children }) => {
           ...data,
           lastMessage: data.lastMessage,
           unreadCount:
-            currentRoomId == `${data.roomId}${data.userID}`
-              ? 0
-              : data.count,
-        }
-
+            currentRoomId == `${data.roomId}${data.userID}` ? 0 : data.count,
+        };
       });
       // setChatRooms((prev) => ({
       //   ...prev,
@@ -202,7 +193,6 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({ children }) => {
 
   // 🧠 Setup other socket listeners
   const setupSocketListeners = () => {
-
     // Online/offline users
     socketService.onUserOnline(({ userId, onlineUsersArray, isOnline }) => {
       setOnlineUsers(onlineUsersArray);
@@ -211,8 +201,6 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({ children }) => {
     // socketService.onOnlineUserList((list: any) => {
     //   setOnlineUsers(new Set(list.map(String)));
     // });
-
-
 
     // Typing indicators
     socketService.onTyping((data) => {
@@ -232,7 +220,7 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({ children }) => {
         const updatedMessages = { ...prev };
         Object.keys(updatedMessages).forEach((roomId) => {
           updatedMessages[roomId] = updatedMessages[roomId].map((msg) =>
-            msg.id === data.messageId ? { ...msg, isView: true } : msg
+            msg.id === data.messageId ? { ...msg, isView: true } : msg,
           );
         });
         return updatedMessages;
@@ -240,14 +228,13 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({ children }) => {
     });
 
     // Listen for message read confirmations
-
   };
 
   const sendMessage = (
     roomId: string,
     receiverId: string,
     message: string,
-    bodyType: "text" | "image" | "file" = "text"
+    bodyType: "text" | "image" | "file" = "text",
   ) => {
     const user = getLsUser()?.user;
     if (!user?.id) return;
