@@ -1,0 +1,128 @@
+# GitLab CI/CD Configuration for Game Doora Next.js Application
+# This pipeline will deploy to server when code is pushed to development branch
+
+image: node:latest
+
+variables:
+    # Server configuration
+
+    SERVER_PATH: "www/prosesringsexchange.prosesenv.com/the-rings-admin"
+    PM2_APP_NAME: "proses-the-rings-admin-4024"
+
+stages:
+    - deploy
+
+# Deploy job that runs on development branch push
+deploy_to_server:
+    stage: deploy
+    only:
+        - development
+    before_script:
+        - apt-get update -y
+        - "command -v ssh-agent >/dev/null || ( apt-get install openssh-client -y )" #openssh install kare che
+        - eval $(ssh-agent -s) #ssh mate agent chalu kare che je apde password nakhvanu process automate kare che. Ene apde private_key aap vanu ssh-add command thi to e password no prompt mangse nai
+        - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+        - mkdir -p ~/.ssh
+        - chmod 700 ~/.ssh
+
+    script:
+        # Connect to server and perform deployment
+        - |
+            ssh -o StrictHostKeyChecking=no $SSH_URL << EOF
+              set -e
+
+              echo "🚀 Starting deployment process..."
+
+              # Navigate to project directory
+              cd $SERVER_PATH || { echo "❌ Failed to navigate to project directory"; exit 1; }
+
+              echo "$SERVER_PATH server Path"
+              echo "📂 Current directory: \$(pwd)"
+
+              # Pull latest changes from development branch
+              echo "📥 Pulling latest changes from development branch..."
+
+              # Check if git remote is HTTPS and change to SSH if needed
+               echo "\$(git remote get-url origin) origin remote"
+
+            #   CURRENT_REMOTE=\$(git remote get-url origin)
+            #   if [[ \$CURRENT_REMOTE == https://* ]]; then
+            #     echo "Changing remote from HTTPS to SSH..."
+                git remote set-url origin $GIT_URL
+
+            #   fi
+              git fetch origin
+              git checkout development
+              git pull origin development
+
+              # Check if Node.js and npm are available
+              if ! command -v node &> /dev/null; then
+                echo "❌ Node.js is not installed on the server"
+                exit 1
+              fi
+
+              if ! command -v npm &> /dev/null; then
+                echo "❌ npm is not installed on the server"
+                exit 1
+              fi
+
+              echo "📦 Installing dependencies..."
+              npm i --force
+
+              echo "🔨 Building the application..."
+              npm run build
+
+              # Check if PM2 is available
+              if ! command -v pm2 &> /dev/null; then
+                echo "❌ PM2 is not installed on the server"
+                exit 1
+              fi
+
+              echo "🔄 Restarting PM2 application..."
+              pm2 restart $PM2_APP_NAME || pm2 start yarn --name "proses-the-rings-admin-4024" -- start
+
+              echo "✅ Deployment completed successfully!"  
+
+              # Show PM2 status
+              pm2 status $PM2_APP_NAME
+            EOF 
+
+    # Only run when there are changes to important files
+    # rules:
+    #     - if: '$CI_COMMIT_BRANCH == "development"'
+    #       changes:
+    #           - "src/**/*"
+    #           - "public/**/*"
+    #           - "package.json"
+    #           - "package-lock.json"
+    #           - "next.config.ts"
+    #           - "tsconfig.json"
+    #           - "tailwind.config.ts"
+    #           - "environment.ts"
+    #       when: always
+    #     - if: '$CI_COMMIT_BRANCH == "development"'
+    #       when: manual
+
+# # Optional: Add a job to check server status
+# check_deployment:
+#   stage: deploy
+#   only:
+#     - development
+#   needs:
+#     - deploy_to_server
+#   before_script:
+#     - apk add --no-cache openssh-client curl
+#     - eval $(ssh-agent -s)
+#     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+#     - mkdir -p ~/.ssh
+#     - chmod 700 ~/.ssh
+#     - ssh-keyscan -H $SERVER_HOST >> ~/.ssh/known_hosts
+#   script:
+#     - |
+#       ssh -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_HOST << 'EOF'
+#         echo "🔍 Checking deployment status..."
+#         pm2 status $PM2_APP_NAME
+#         pm2 logs $PM2_APP_NAME --lines 10
+#       EOF
+#   when: manual
+#   allow_failure: true
