@@ -1,5 +1,5 @@
 import CryptoJS from "crypto-js";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 import environment from "../environment";
 import config from "./config";
 import { MENU_PREFIX } from "./constants";
@@ -44,10 +44,10 @@ export const validFields = (fields: any) => {
 
 export const toastAlert = (type: string, msg: string) => {
   if (type == "success") return toast.success(msg);
-  else if (type == "warn") return toast.warn(msg);
+  else if (type == "warn") return toast(msg, { icon: '⚠️' });
   else if (type == "error") return toast.error(msg);
-  else if (type == "info") return toast.info(msg);
-  else return toast.dismiss("An Alert Problem");
+  else if (type == "info") return toast(msg);
+  else return toast.dismiss();
 };
 
 //validate email

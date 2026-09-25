@@ -15,7 +15,7 @@ import { publicPathName } from "@/utils/constants";
 const LandingPage: React.FC = () => {
   return (
     <div
-      className="min-h-screen bg-pageBackground text-gray-900 font-sans selection:bg-primary/20 selection:text-primary relative"
+      className="min-h-screen bg-pageBackground tec  t-gray-900 font-sans selection:bg-primary/20 selection:text-primary relative"
       style={{
         backgroundImage: `radial-gradient(circle at 85% 15%, rgba(108, 179, 64, 0.10) 0%, rgba(0, 124, 193, 0.05) 35%, transparent 70%)`,
       }}
@@ -24,7 +24,7 @@ const LandingPage: React.FC = () => {
       <Navbar />
 
       {/* Main Content Area */}
-      <main className="relative">
+      <main className="relative" suppressHydrationWarning>
         {/* Hero Section with Admin Telemetry Widget */}
         <HeroSection />
 

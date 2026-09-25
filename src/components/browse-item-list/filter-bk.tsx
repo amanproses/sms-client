@@ -275,7 +275,7 @@ function BrowseItemList() {
     setSelectedIndex(-1); // Reset selection
 
     let searchCity: any = suggestionsCityList?.find(
-      (item: any) => item.cityName === suggestion
+      (item: any) => item.cityName === suggestion,
     );
 
     if (searchCity) {
@@ -289,7 +289,7 @@ function BrowseItemList() {
     setSelectedIndexCountry(-1); // Reset selection
 
     let searchCountry: any = suggestionsCountryList?.find(
-      (item: any) => item.countryName === suggestion
+      (item: any) => item.countryName === suggestion,
     );
 
     if (searchCountry) {
@@ -330,7 +330,7 @@ function BrowseItemList() {
           setSelectedIndex(-1);
 
           let city = suggestionsCityList.find(
-            (item: any) => item.cityName === selectedCity.cityName
+            (item: any) => item.cityName === selectedCity.cityName,
           );
 
           if (!city) {
@@ -379,7 +379,7 @@ function BrowseItemList() {
           setSelectedIndexCountry(-1);
 
           let country = suggestionsCountryList.find(
-            (item: any) => item.countryName === selectedCountry.countryName
+            (item: any) => item.countryName === selectedCountry.countryName,
           );
 
           if (!country) {
@@ -496,7 +496,7 @@ function BrowseItemList() {
                           >
                             {item.countryName}
                           </li>
-                        )
+                        ),
                       )}
                     </ul>
                   )}

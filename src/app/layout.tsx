@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Lato, Montserrat, Poppins } from "next/font/google";
 import "./globals.css";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { Toaster } from "react-hot-toast";
 import NextTopLoader from "nextjs-toploader";
 import { PageTitleProvider } from "@/context/pageTitleContext";
 import { ChatProvider } from "@/context/chatContext";
@@ -30,8 +29,8 @@ const fontPoppins = Poppins({
 // });
 
 export const metadata: Metadata = {
-  title: "THE RINGS",
-  description: "Change the game",
+  title: "LMS",
+  description: "It’s not just learning; it’s your future",
 };
 
 export default function RootLayout({
@@ -43,19 +42,15 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${fontPoppins.variable} antialiased`}>
         <NextTopLoader />
-        <ToastContainer
+        <Toaster
           position="top-center"
-          autoClose={1500}
-          hideProgressBar={false}
-          newestOnTop={false}
-          closeOnClick
-          rtl={false}
-          pauseOnFocusLoss
-          draggable
-          pauseOnHover
-          style={{ zIndex: 10000001 }} // Or a higher value than your modal
-          toastClassName="!z-[10000001]" // Ensure individual toasts also get it
-          className="!z-[10000001]" // For the container itself
+          reverseOrder={false}
+          toastOptions={{
+            duration: 1500,
+            style: {
+              zIndex: 10000001,
+            },
+          }}
         />
         <ChatProvider>
           <PageTitleProvider>{children}</PageTitleProvider>

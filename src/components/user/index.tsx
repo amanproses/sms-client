@@ -5,7 +5,13 @@ import HeaderArea from "../moduleUi/headerArea";
 import Link from "next/link";
 import { GoPlusCircle } from "react-icons/go";
 
-import { formatDate, getStatusColor,getKycStatusColor, handleServerError, toastAlert } from "@/utils/helpers";
+import {
+  formatDate,
+  getStatusColor,
+  getKycStatusColor,
+  handleServerError,
+  toastAlert,
+} from "@/utils/helpers";
 import { RxEyeOpen } from "react-icons/rx";
 import { RiDeleteBinLine, RiEdit2Line } from "react-icons/ri";
 import { pageTypes, DefaultItemsPerPage } from "@/utils/constants";
@@ -29,12 +35,13 @@ const userHeader = [
     // width: "auto",
     formatter: (data: any) => (
       <div className="flex items-center gap-2">
-        <span>{data.userType}</span>
+        <span>{data?.userType}</span>
       </div>
     ),
     show: true,
     width: "auto",
-  },{
+  },
+  {
     name: "Organization/ Individual Name",
     fieldName: "name",
     sorting: true,
@@ -43,15 +50,15 @@ const userHeader = [
     show: true,
     width: "auto",
   },
-    {
-    name : "Submitted On",
+  {
+    name: "Submitted On",
     fieldName: "createdAt",
     sorting: true,
     filter: true,
     type: "date",
     show: true,
     formatter: (data: any) => (
-      <span>{data.createdAt ? formatDate(data.createdAt , "d-m-y") : ""}</span>
+      <span>{data.createdAt ? formatDate(data.createdAt, "d-m-y") : ""}</span>
     ),
     width: "auto",
   },
@@ -63,21 +70,22 @@ const userHeader = [
     filter: true,
     type: "text",
     show: true,
- 
-   formatter: (data: any) => {   
-        
-        return (
-          <span className={` py-1 rounded-sm text-sm font-medium ${getKycStatusColor(data.KYCStatus)}`}>
-            {data.KYCStatus}
-          </span>
-        );
-      },
-      dropdownList: [
-        { id: "Approved", value: "Approved" },
-        { id: "Rejected", value: "Rejected" },
-        { id: "Submitted", value: "Submitted" },
-        { id: "needs_action", value: "needs_action" },
-      ],
+
+    formatter: (data: any) => {
+      return (
+        <span
+          className={` py-1 rounded-sm text-sm font-medium ${getKycStatusColor(data.KYCStatus)}`}
+        >
+          {data.KYCStatus}
+        </span>
+      );
+    },
+    dropdownList: [
+      { id: "Approved", value: "Approved" },
+      { id: "Rejected", value: "Rejected" },
+      { id: "Submitted", value: "Submitted" },
+      { id: "needs_action", value: "needs_action" },
+    ],
     bindName: "value",
     bindValue: "id",
     width: "auto",
@@ -117,7 +125,7 @@ const userHeader = [
     bindValue: "id",
     filter: true,
     show: true,
-    width: "auto",  
+    width: "auto",
   },
 ];
 
@@ -135,7 +143,6 @@ const staffHeader = [
       </div>
     ),
     show: true,
-    
   },
   {
     name: "Mobile Number",
@@ -166,7 +173,7 @@ const staffHeader = [
     className: "text-nowrap",
     width: "auto",
   },
-  
+
   {
     name: "Status",
     fieldName: "isActive",
@@ -202,35 +209,8 @@ function User(props: any) {
   const showModalClose = () => setShowModal(false);
   useEffect(() => {}, [showModal, userData]);
 
-  const tabOptions = [
-    { id: "user", label: "Users" },
-    { id: "staff", label: "Staff" },
-  ];
+  const endPoint = `/user/getAllUser?type=${activeTab}`;
 
-  useEffect(() => {
-    const newHeader = activeTab === "staff" ? staffHeader : userHeader;
-    setSelectedHeader(newHeader);
-  }, [activeTab]);
-
-
-
-  const handleTabChange = (tabId: string) => {
-    setActiveTab(tabId);
-    setSelectedHeader(tabId === "staff" ? staffHeader : userHeader);
-    setRefreshKey((prev: any) => prev + 1);
-    setIsView(false);
-    setIsEdit(false);
-    setUserData(null);
-    showModalClose();
-  };
-
-  const getEndPoint = () => {
-    return activeTab === "staff"
-      ? `/user/getAllUser?type=${activeTab}`
-      : `/user/getAllUser?type=${activeTab}`;
-  };
-
- 
   // const getHeader = () => {
   //   useEffect(() => {
   //     setSelectedHeader(activeTab === "staff" ? staffHeader : userHeader);
@@ -286,7 +266,7 @@ function User(props: any) {
   // toggleform
 
   const toggleForm = (
-    formType: pageTypes = pageType == "list" ? "add" : "list"
+    formType: pageTypes = pageType == "list" ? "add" : "list",
   ) => {
     if (formType === "list") {
       setIsView(false);
@@ -350,52 +330,48 @@ function User(props: any) {
     setUserData(null);
   };
 
- 
-
-
   return (
     <>
       {/* Tab Navigation */}
-      <div className="-mb-13 mt-3 flex flex-col gap-4 md:flex-row lg:flex-row md:justify-between items-start">
-      <div className="flex gap-0 space-x-0 relative z-10 bg-white border border-gray-200 rounded-lg pt-1 px-3 sm:px-0 overflow-x-auto">
+      {/* <div className="-mb-13 mt-3 flex flex-col gap-4 md:flex-row lg:flex-row md:justify-between items-start"> */}
+      {/* <div className="flex gap-0 space-x-0 relative z-10 bg-white border border-gray-200 rounded-lg pt-1 px-3 sm:px-0 overflow-x-auto">
           {tabOptions.map((tab) => (
             <div className="border-b-4 border-primary">
-            <button
-              key={tab.id}
-              onClick={() => handleTabChange(tab.id)}
-              className={`px-4 md:px-6 lg:px-6 py-2 rounded-lg rounded-b-none! font-medium cursor-pointer ${
-                activeTab === tab.id
-                  ? "bg-primary text-white"
-                  : "bg-gray-100/0 text-primary hover:bg-gray-200"
-              }`}
-            >
-              {tab.label}
-            </button>
+              <button
+                key={tab.id}
+                onClick={() => handleTabChange(tab.id)}
+                className={`px-4 md:px-6 lg:px-6 py-2 rounded-lg rounded-b-none! font-medium cursor-pointer ${
+                  activeTab === tab.id
+                    ? "bg-primary text-white"
+                    : "bg-gray-100/0 text-primary hover:bg-gray-200"
+                }`}
+              >
+                {tab.label}
+              </button>
             </div>
           ))}
-        </div>
-        {/* <div>
+        </div> */}
+      {/* <div>
           {activeTab === "staff" && (
             <CustomButton onClick={() => toggleForm("add")}>
               Add Staff
             </CustomButton>
           )}
         </div> */}
-      </div>
+      {/* </div> */}
 
       <div>
-        
         <DataGrid
           refreshKey={refreshKey}
           headerList={selectedHeader}
-          apiEndPoint={getEndPoint()}
+          apiEndPoint={endPoint}
           actionButtons={actionButtons}
           clickOnAction={clickOnAction}
           permission={props.permission}
           toggleForm={toggleForm}
           showColumn={true}
-          pageName={"Staff"}
-         showAddButton={activeTab === "staff" && props?.permission?.add}
+          pageName={"User"}
+          showAddButton={true}
         />
       </div>
 
@@ -422,27 +398,23 @@ function User(props: any) {
           ) : (
             ""
           )}
-          {activeTab === "user" ? (
-            <div
-              id="my_modal_1"
-              className="modal modal-open"
-              ref={showModalRef}
-            >
-              <div className="modal-box max-w-full">
-                <UserViewForm
-                  data={userData}
-                  isView={isView}
-                  isEdit={isEdit}
-                  onClose={handleCloseModal}
-                  setRefreshKey={setRefreshKey}
-                  setIsView={setIsView}
-                  setIsEdit={setIsEdit}
-                />
-              </div>
+          {/* {activeTab === "user" ? ( */}
+          <div id="my_modal_1" className="modal modal-open" ref={showModalRef}>
+            <div className="modal-box max-w-full">
+              <UserViewForm
+                data={userData}
+                isView={isView}
+                isEdit={isEdit}
+                onClose={handleCloseModal}
+                setRefreshKey={setRefreshKey}
+                setIsView={setIsView}
+                setIsEdit={setIsEdit}
+              />
             </div>
-          ) : (
+          </div>
+          {/* ) : (
             ""
-          )}
+          )} */}
         </>
       )}
     </>

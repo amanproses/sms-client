@@ -5,7 +5,7 @@ class SocketService {
   public socket: Socket | null = null;
   private static instance: SocketService;
 
-  private constructor() { }
+  private constructor() {}
 
   public static getInstance(): SocketService {
     if (!SocketService.instance) {
@@ -70,7 +70,6 @@ class SocketService {
     bodyType: "text" | "image" | "file";
     timestamp?: Date;
   }) {
-
     if (this.socket) {
       this.socket.emit("send_message", {
         ...data,
@@ -87,7 +86,11 @@ class SocketService {
   }
 
   public onUserOnline(
-    callback: (data: { userId: string; onlineUsersArray: string[]; isOnline: boolean }) => void
+    callback: (data: {
+      userId: string;
+      onlineUsersArray: string[];
+      isOnline: boolean;
+    }) => void,
   ): void {
     if (this.socket) {
       this.socket.on("user_online_status", callback);
@@ -106,7 +109,7 @@ class SocketService {
       userId: string;
       isTyping: boolean;
       roomId: string;
-    }) => void
+    }) => void,
   ): void {
     if (this.socket) {
       this.socket.on("user_typing", callback);
@@ -120,7 +123,7 @@ class SocketService {
   }
 
   public onMessageDelivered(
-    callback: (data: { messageId: string; deliveredAt: Date }) => void
+    callback: (data: { messageId: string; deliveredAt: Date }) => void,
   ): void {
     if (this.socket) {
       this.socket.on("message_delivered", callback);
@@ -128,7 +131,7 @@ class SocketService {
   }
 
   public onMessageRead(
-    callback: (data: { messageId: string; readAt: Date }) => void
+    callback: (data: { messageId: string; readAt: Date }) => void,
   ): void {
     if (this.socket) {
       this.socket.on("message_read", callback);
@@ -136,14 +139,14 @@ class SocketService {
   }
 
   public myCountUnreadMessage(
-    callback: (data: { roomId: string; count: number }) => void
+    callback: (data: { roomId: string; count: number }) => void,
   ): void {
     if (this.socket) {
       this.socket.on("myContributionsCount", callback);
     }
   }
   public onRequesterCount(
-    callback: (data: { roomId: string; count: number }) => void
+    callback: (data: { roomId: string; count: number }) => void,
   ): void {
     if (this.socket) {
       this.socket.on("requestsCount", callback);

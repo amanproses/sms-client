@@ -170,9 +170,9 @@ function UserViewForm({
     formState: { errors },
   } = useForm<any>({
     resolver: yupResolver(
-      data?.userType === "Organization" ? organizationSchema : individualSchema
+      data?.userType === "Organization" ? organizationSchema : individualSchema,
     ),
-    
+
     defaultValues: useMemo(
       () => ({
         userType: data?.userType,
@@ -195,7 +195,7 @@ function UserViewForm({
         contactEmail: data?.contactEmail || "",
         designation: data?.designation || "",
       }),
-      [data]
+      [data],
     ),
   });
 
@@ -205,7 +205,7 @@ function UserViewForm({
 
   useEffect(() => {
     if (data) {
-      console.log(data)
+      console.log(data);
       reset(data);
 
       const countryID = data?.userCountry?.id;
@@ -324,7 +324,7 @@ function UserViewForm({
             setLoading(false);
             return toastAlert(
               "error",
-              `Invalid file type. Only PDF and Image files are allowed`
+              `Invalid file type. Only PDF and Image files are allowed`,
             );
           }
 
@@ -332,7 +332,7 @@ function UserViewForm({
             setLoading(false);
             return toastAlert(
               "error",
-              `File size for ${docType} must be less than 5MB`
+              `File size for ${docType} must be less than 5MB`,
             );
           }
         }
@@ -517,7 +517,7 @@ function UserViewForm({
                     bindName="value"
                     bindValue="id"
                     value={watch("userType")}
-                    error={errors.userType?.message}
+                    error={errors?.userType?.message}
                     disabled={isView}
                     required
                   />
@@ -566,7 +566,7 @@ function UserViewForm({
                             selectedOption?.isdCode,
                             {
                               shouldValidate: true,
-                            }
+                            },
                           );
                         }}
                         value={watch("mobileCountryCode")}
@@ -617,7 +617,7 @@ function UserViewForm({
                       // setValue("mobileCountryCode", selectedOption?.isdCode);
                       setValue(
                         "contactMobileCountryCode",
-                        selectedOption?.isdCode
+                        selectedOption?.isdCode,
                       );
                     }}
                     error={errors.countryId?.message}
@@ -741,7 +741,7 @@ function UserViewForm({
                                 selectedOption?.isdCode,
                                 {
                                   shouldValidate: true,
-                                }
+                                },
                               );
                             }}
                             value={watch("mobileCountryCode")}
@@ -963,7 +963,7 @@ function UserViewForm({
               ) : (
                 <>
                   <div className="grid grid-cols-1 md:grid-cols-1 gap-3">
-                    {data.userType === "Organization" && (
+                    {data?.userType === "Organization" && (
                       <div className="w-full border p-2 border-stroke-color  border-dashed rounded-lg">
                         <KycDocumentUploader
                           title="Organization Registration Certificate"
@@ -988,12 +988,12 @@ function UserViewForm({
                     <div className="w-full border p-2 border-stroke-color  border-dashed rounded-lg">
                       <KycDocumentUploader
                         title={`${
-                          data.userType === "Organization"
+                          data?.userType === "Organization"
                             ? "Organization Address"
                             : "Address Proof"
                         }`}
                         description={`${
-                          data.userType === "Organization"
+                          data?.userType === "Organization"
                             ? "Upload your organization address proof document"
                             : "Upload your address proof document"
                         }`}
@@ -1014,12 +1014,12 @@ function UserViewForm({
                     <div className="w-full border p-2 border-stroke-color  border-dashed rounded-lg">
                       <KycDocumentUploader
                         title={`${
-                          data.userType === "Organization"
+                          data?.userType === "Organization"
                             ? "ID Proof (Contact Person)"
                             : "ID Proof (Contact Person)"
                         }`}
                         description={`${
-                          data.userType === "Organization"
+                          data?.userType === "Organization"
                             ? "Govt issued ID document (e.g. driving license, passport)"
                             : "Govt issued ID document (e.g. driving license, passport)"
                         }`}
@@ -1038,12 +1038,12 @@ function UserViewForm({
                     <div className="w-full border p-2 border-stroke-color  border-dashed rounded-lg">
                       <KycDocumentUploader
                         title={`${
-                          data.userType === "Organization"
+                          data?.userType === "Organization"
                             ? "Authority Letter from Your Organization"
                             : "Membership Card/Reference Letter"
                         }`}
                         description={`${
-                          data.userType === "Organization"
+                          data?.userType === "Organization"
                             ? "Authorizing your participation"
                             : "upload Valid ID/letter with your name, ID number and  name of organization registered with national authority"
                         }`}
