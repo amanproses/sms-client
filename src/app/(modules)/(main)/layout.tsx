@@ -50,7 +50,7 @@ function AuthLayoutContent({ children }: { children: React.ReactNode }) {
   return (
     <div className={`flex h-screen w-screen   bg-white `} data-theme="light">
       {/* for web */}
-      {user?.roleId === ROLE.ADMIN && (
+      {/* {user?.roleId === ROLE.ADMIN && ( */}
         <>
           <div
             className={`hidden lg:block transition-all duration-300 ease-in-out  ${
@@ -74,7 +74,7 @@ function AuthLayoutContent({ children }: { children: React.ReactNode }) {
             />
           </div>
         </>
-      )}
+      {/* )} */}
       {/* <main className="flex-1 overflow-y-auto xl:px-0 bg-pageBackground rounded-l-3xl min-h-screen"> */}
       {/* <main className="flex flex-col flex-1 overflow-hidden bg-mainbackground rounded-lg lg:rounded-l-3xl"> */}
       <main

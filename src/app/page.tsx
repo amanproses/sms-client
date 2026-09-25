@@ -33,33 +33,33 @@ export default function Home() {
     <>
       <div className="flex h-screen w-screen bg-white" data-theme="light">
         {/* for web */}
-        {(user?.roleId === ROLE.SUPER_ADMIN ||
+        {/* {(user?.roleId === ROLE.SUPER_ADMIN ||
           user?.roleId === ROLE.ADMIN ||
-          user?.KYCStatus === "Approved") && (
-          <>
-            <div
-              className={`hidden lg:block transition-all duration-300 ease-in-out ${
-                sidebarCollapsed ? "w-16" : "w-[250px]"
-              }`}
-            >
-              <Sidebar
-                toggleSidebar={toggleSidebar}
-                collapsed={sidebarCollapsed}
-              />
-            </div>
-            {/* for mobile */}
-            <div
-              className={`fixed z-50 top-0 h-screen bg-white lg:hidden transition-all duration-300 ease-in-out ${
-                sidebarCollapsed ? "-left-full" : "left-0 w-[250px]"
-              }`}
-            >
-              <Sidebar
-                toggleSidebar={toggleSidebar}
-                collapsed={sidebarCollapsed}
-              />
-            </div>
-          </>
-        )}
+          user?.KYCStatus === "Approved") && ( */}
+        <>
+          <div
+            className={`hidden lg:block transition-all duration-300 ease-in-out ${
+              sidebarCollapsed ? "w-16" : "w-[250px]"
+            }`}
+          >
+            <Sidebar
+              toggleSidebar={toggleSidebar}
+              collapsed={sidebarCollapsed}
+            />
+          </div>
+          {/* for mobile */}
+          <div
+            className={`fixed z-50 top-0 h-screen bg-white lg:hidden transition-all duration-300 ease-in-out ${
+              sidebarCollapsed ? "-left-full" : "left-0 w-[250px]"
+            }`}
+          >
+            <Sidebar
+              toggleSidebar={toggleSidebar}
+              collapsed={sidebarCollapsed}
+            />
+          </div>
+        </>
+        {/* )} */}
 
         {/* <main className="flex-1 overflow-y-auto xl:px-0 bg-pageBackground rounded-l-3xl min-h-[calc(100vh-0px)]"> */}
         <main

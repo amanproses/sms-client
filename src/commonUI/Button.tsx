@@ -18,7 +18,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
 }) => {
   return (
     <button
-      className={`btn btn-primary text-white rounded-lg border-0 shadow-none disabled:cursor-not-allowed disabled:opacity-50  ${className} ` }
+      className={`btn btn-primary hover:bg-primary/80 focus:bg-primary/80 text-white rounded-lg border-0 shadow-none disabled:cursor-not-allowed disabled:opacity-50  ${className} ` }
       // ${loading ? "btn-disabled loading loading-spinner" : ""}
       disabled={disabled || loading}
       {...props}

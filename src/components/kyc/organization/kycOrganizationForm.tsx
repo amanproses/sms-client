@@ -69,7 +69,7 @@ function KycOrganizationForm({
         setLoading(false);
         return toastAlert(
           "error",
-          "Please upload organization registration certificate."
+          "Please upload organization registration certificate.",
         );
       }
       if (!documents.addressProof) {
@@ -90,7 +90,7 @@ function KycOrganizationForm({
       if (documents.registrationCertificate) {
         formData.append(
           "organizationRegistrationCertificate",
-          documents.registrationCertificate
+          documents.registrationCertificate,
         );
       }
       if (documents.addressProof) {
@@ -118,15 +118,16 @@ function KycOrganizationForm({
         setLS(USER_DATA, result.data.data.user);
         setLsUser(result.data.data);
         setCookieToken(result.data.data);
-        if (result.data.data.user?.KYCStatus === KYC_STATUS.Approved) {
-          setLS(MENU_PREFIX, result.data.data.menu || []);
-          setLS(FLAT_MENU, result.data.data.flatMenu || []);
-          router.push("/browse-item");
-        } else {
-          router.push("/profile");
-        }
-        toastAlert("success", "Logged in successfully.");
-        router.push("/browse-item");
+        // if (result.data.data.user?.KYCStatus === KYC_STATUS.Approved) {
+        //   setLS(MENU_PREFIX, result.data.data.menu || []);
+        //   setLS(FLAT_MENU, result.data.data.flatMenu || []);
+        //   router.push("/browse-item");
+        // } else {
+        //   router.push("/profile");
+        // }
+        setLS(MENU_PREFIX, result.data.data.menu || []);
+        setLS(FLAT_MENU, result.data.data.flatMenu || []);
+        router.push("/dashboard");
       }
     } catch (error) {
       setLoading(false);

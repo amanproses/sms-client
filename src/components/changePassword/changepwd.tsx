@@ -107,10 +107,10 @@ function ChangePassword() {
       <div className="">
         <div className="mt-10 mb-2 md:w-[400px] max-w-screen-lg sm:w-96 mx-auto p-8 bg-pageBackground rounded-lg shadow-md">
           <form onSubmit={handleSubmit(onSubmit)}>
-            <CustomText className="text-center mb-5">
+            <CustomText className="authHeader">
               Change Password
             </CustomText>
-            <div className="mb-1 flex flex-col gap-6">
+            <div className="mb-1 flex flex-col gap-2">
               <div>
                 <CustomInput
                   required

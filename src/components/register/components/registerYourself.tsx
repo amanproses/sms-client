@@ -16,32 +16,30 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { FaArrowRight, FaCheckCircle } from "react-icons/fa";
 import * as yup from "yup";
 
 const schema = yup.object().shape({
-  name: yup.string().required("Required").trim(),
+  name: yup.string().required("Name is required").trim(),
   email: yup
     .string()
-    .required("Required")
+    .required("Email is required")
     .email("Invalid Email")
     .matches(EMAIL_REGEX, "Invalid Email ")
     .trim(),
   mobile: yup
     .string()
-    .required("Required")
+    .required("Mobile is required")
     .matches(MOBILE_REGEX, "Enter a valid mobile number")
     .max(20, "Please enter valid Mobile number")
     .typeError("Please enter valid Mobile number")
     .trim(),
-  mobileCountryCode: yup
-    .string()
-    .required("Required")
-    .trim(),
-  countryId: yup.string().required("Required"),
+  mobileCountryCode: yup.string().required("required").trim(),
+  countryId: yup.string().required("Country is required"),
   // stateId: yup.string().required("Required"),
   // cityId: yup.string().required("Required"),
-  address_1: yup.string().required("Required").trim(),
-  address_2: yup.string().required("Required").trim(),
+  address_1: yup.string().required("Address Line 1 is required").trim(),
+  address_2: yup.string().required("Address Line 2 is required").trim(),
   address_3: yup.string().optional().trim(),
 });
 
@@ -72,7 +70,7 @@ function RegisterYourself({
       name: null,
       email: null,
       mobile: null,
-      mobileCountryCode: null,
+      mobileCountryCode: "+91",
       countryId: null,
       stateId: null,
       cityId: null,
@@ -83,7 +81,7 @@ function RegisterYourself({
   });
 
   useEffect(() => {
-    if (userData) {
+    if (userData && Object.keys(userData).length > 0) {
       reset(userData);
       const countryID = userData.countryId;
       if (countryID) {
@@ -108,7 +106,7 @@ function RegisterYourself({
 
       let modifiedArr: any = [];
 
-      for(let i of modifiedList) {
+      for (let i of modifiedList) {
         let countryCode = `${i.isoCode} ( ${i.isdCode}  ) `;
         modifiedArr.push({ ...i, countryCode: countryCode });
       }
@@ -117,7 +115,6 @@ function RegisterYourself({
       handleServerError(error);
     }
   };
-
   const fetchStates = async (countryId: string) => {
     try {
       const apiRes = await api.get(`/state/getAllActiveState/${countryId}`);
@@ -151,8 +148,7 @@ function RegisterYourself({
 
       let finalData = {
         ...values,
-        userType: "Individual",
-        roleId: ROLE.INDIVIDUAL,
+        roleId: ROLE.School,
       };
 
       let result: any;
@@ -161,7 +157,7 @@ function RegisterYourself({
       if (userData.id) {
         result = await api.put(
           `/user/updateUserData/${userData.id}`,
-          finalData
+          finalData,
         );
 
         res = {
@@ -183,7 +179,7 @@ function RegisterYourself({
         setUserData(res);
         toastAlert(
           "success",
-          "Registration successfully. Please verify your OTP."
+          "Registration successfully. Please verify your OTP.",
         );
         setCurrentStep(REGISTRATION_STEP.OTPVerify);
       }
@@ -237,20 +233,19 @@ function RegisterYourself({
                       setValue("mobileCountryCode", selectedOption?.isdCode, {
                         shouldValidate: true,
                       });
-                      
                     }}
                     value={watch("mobileCountryCode")}
-                    error={errors.mobileCountryCode?.message}
+                    error={errors.mobile?.message}
                     required
-                     className="join-item rounded-r-none! border-r-0! rounded-l-lg! "
+                    className={`join-item rounded-r-none! border-r-0! rounded-l-lg! ${errors.mobile ? "border-red-500!" : ""}`}
                   />
                 </div>
                 <CustomInput
                   {...register("mobile")}
                   required
                   placeholder="enter phone number"
-                  error={errors.mobile?.message}
-                  className="join-item w-full!  rounded-r-lg! border-l-transparent rounded-l-none! "
+                  // error={errors.mobile?.message}
+                  className={`join-item w-full!  rounded-r-lg! border-l-transparent rounded-l-none! ${errors.mobile ? "border-red-500!" : ""}`}
                 />
               </div>
             </div>
@@ -407,7 +402,7 @@ function RegisterYourself({
           type="submit"
           loading={loading}
         >
-          Continue
+          Continue <FaArrowRight />
         </CustomButton>
 
         <div className="mt-6 mb-3 text-center">

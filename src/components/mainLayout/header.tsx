@@ -327,14 +327,14 @@ const Header = ({
             <div
               role="button"
               onClick={() => setOpen((prev) => !prev)}
-              className="btn h-[34px] sm:h-auto cursor-pointer p-2 rounded-3xl border-0 border-secondary/10"
+              className="btn h-8.5 sm:h-auto cursor-pointer p-2 rounded-3xl border-0 border-secondary/10"
             >
               <FaRegUser className="w-4 h-4 md:w-6 md:h-6" />
             </div>
 
             {open && (
               <ul className="dropdown-content menu  absolute top-full right-0 z-100 mt-2 w-52 p-2 bg-base-100 shadow rounded-box">
-                {userData?.roleId !== 1 && userData?.roleId !== 2 && (
+                {/* {userData?.roleId !== 1 && userData?.roleId !== 2 && ( */}
                   <li>
                     <Link
                       href="/profile"
@@ -344,7 +344,7 @@ const Header = ({
                       <span>Profile</span>
                     </Link>
                   </li>
-                )}
+                {/* )} */}
 
                 <li>
                   <Link

@@ -27,22 +27,7 @@ import { format } from "path";
 
 const userHeader = [
   {
-    name: "Type",
-    fieldName: "userType",
-    sorting: true,
-    filter: true,
-    type: "text",
-    // width: "auto",
-    formatter: (data: any) => (
-      <div className="flex items-center gap-2">
-        <span>{data?.userType}</span>
-      </div>
-    ),
-    show: true,
-    width: "auto",
-  },
-  {
-    name: "Organization/ Individual Name",
+    name: "Name",
     fieldName: "name",
     sorting: true,
     filter: true,
@@ -63,33 +48,33 @@ const userHeader = [
     width: "auto",
   },
 
-  {
-    name: "KYC Status",
-    fieldName: "KYCStatus",
-    sorting: true,
-    filter: true,
-    type: "text",
-    show: true,
+  // {
+  //   name: "KYC Status",
+  //   fieldName: "KYCStatus",
+  //   sorting: true,
+  //   filter: true,
+  //   type: "text",
+  //   show: true,
 
-    formatter: (data: any) => {
-      return (
-        <span
-          className={` py-1 rounded-sm text-sm font-medium ${getKycStatusColor(data.KYCStatus)}`}
-        >
-          {data.KYCStatus}
-        </span>
-      );
-    },
-    dropdownList: [
-      { id: "Approved", value: "Approved" },
-      { id: "Rejected", value: "Rejected" },
-      { id: "Submitted", value: "Submitted" },
-      { id: "needs_action", value: "needs_action" },
-    ],
-    bindName: "value",
-    bindValue: "id",
-    width: "auto",
-  },
+  //   formatter: (data: any) => {
+  //     return (
+  //       <span
+  //         className={` py-1 rounded-sm text-sm font-medium ${getKycStatusColor(data.KYCStatus)}`}
+  //       >
+  //         {data.KYCStatus}
+  //       </span>
+  //     );
+  //   },
+  //   dropdownList: [
+  //     { id: "Approved", value: "Approved" },
+  //     { id: "Rejected", value: "Rejected" },
+  //     { id: "Submitted", value: "Submitted" },
+  //     { id: "needs_action", value: "needs_action" },
+  //   ],
+  //   bindName: "value",
+  //   bindValue: "id",
+  //   width: "auto",
+  // },
   {
     name: "Email",
     fieldName: "email",
@@ -129,70 +114,70 @@ const userHeader = [
   },
 ];
 
-const staffHeader = [
-  {
-    name: "Username",
-    fieldName: "name",
-    sorting: true,
-    filter: true,
-    type: "text",
-    width: "auto",
-    formatter: (data: any) => (
-      <div className="flex items-center gap-2">
-        <span>{data.name}</span>
-      </div>
-    ),
-    show: true,
-  },
-  {
-    name: "Mobile Number",
-    fieldName: "mobile",
-    sorting: true,
-    filter: true,
-    type: "text",
-    show: true,
-    width: "auto",
-  },
-  {
-    name: "Email",
-    fieldName: "email",
-    sorting: true,
-    filter: true,
-    type: "text",
-    show: true,
-    width: "auto",
-  },
-  {
-    name: "Role",
-    fieldName: "role.roleName",
-    sorting: true,
-    filter: true,
-    type: "text",
-    show: true,
-    formatter: (data: any) => <span>{data.role?.roleName || "--"}</span>,
-    className: "text-nowrap",
-    width: "auto",
-  },
+// const staffHeader = [
+//   {
+//     name: "Username",
+//     fieldName: "name",
+//     sorting: true,
+//     filter: true,
+//     type: "text",
+//     width: "auto",
+//     formatter: (data: any) => (
+//       <div className="flex items-center gap-2">
+//         <span>{data.name}</span>
+//       </div>
+//     ),
+//     show: true,
+//   },
+//   {
+//     name: "Mobile Number",
+//     fieldName: "mobile",
+//     sorting: true,
+//     filter: true,
+//     type: "text",
+//     show: true,
+//     width: "auto",
+//   },
+//   {
+//     name: "Email",
+//     fieldName: "email",
+//     sorting: true,
+//     filter: true,
+//     type: "text",
+//     show: true,
+//     width: "auto",
+//   },
+//   {
+//     name: "Role",
+//     fieldName: "role.roleName",
+//     sorting: true,
+//     filter: true,
+//     type: "text",
+//     show: true,
+//     formatter: (data: any) => <span>{data.role?.roleName || "--"}</span>,
+//     className: "text-nowrap",
+//     width: "auto",
+//   },
 
-  {
-    name: "Status",
-    fieldName: "isActive",
-    formatter: (data: any) => (
-      <span>{data.isActive ? "Active" : "InActive"}</span>
-    ),
-    dropdownList: [
-      { id: 1, value: "Active" },
-      { id: 0, value: "InActive" },
-    ],
-    dataClass: (record: any) =>
-      record?.isActive ? "activeClass" : "inActiveClass",
-    bindName: "value",
-    bindValue: "id",
-    filter: true,
-    show: true,
-    width: "auto",
-  },
-];
+//   {
+//     name: "Status",
+//     fieldName: "isActive",
+//     formatter: (data: any) => (
+//       <span>{data.isActive ? "Active" : "InActive"}</span>
+//     ),
+//     dropdownList: [
+//       { id: 1, value: "Active" },
+//       { id: 0, value: "InActive" },
+//     ],
+//     dataClass: (record: any) =>
+//       record?.isActive ? "activeClass" : "inActiveClass",
+//     bindName: "value",
+//     bindValue: "id",
+//     filter: true,
+//     show: true,
+//     width: "auto",
+//   },
+// ];
 
 function User(props: any) {
   const [pageType, setpageType] = useState<pageTypes>("list");
@@ -202,14 +187,14 @@ function User(props: any) {
   const [isEdit, setIsEdit] = useState<boolean>(false);
   const [refreshKey, setRefreshKey] = useState<any>(0);
   const [activeTab, setActiveTab] = useState<string>("user");
-  const [selectedHeader, setSelectedHeader] = useState<any>(staffHeader);
+  const [selectedHeader, setSelectedHeader] = useState<any>(userHeader);
   const [showModal, setShowModal] = useState(false);
   const showModalRef = useRef<HTMLDivElement>(null);
   const showModalOpen = () => setShowModal(true);
   const showModalClose = () => setShowModal(false);
   useEffect(() => {}, [showModal, userData]);
 
-  const endPoint = `/user/getAllUser?type=${activeTab}`;
+  const endPoint = `/user/getAllUser`;
 
   // const getHeader = () => {
   //   useEffect(() => {
@@ -220,9 +205,7 @@ function User(props: any) {
   // };
 
   const getDeleteEndpoint = (id: string) => {
-    return activeTab === "staff"
-      ? `/user/deleteUser/${id}`
-      : `user/deleteUser/${id}`;
+    return `user/deleteUser/${id}`;
   };
 
   let actionButtons: any[] = [
@@ -371,36 +354,15 @@ function User(props: any) {
           toggleForm={toggleForm}
           showColumn={true}
           pageName={"User"}
-          showAddButton={true}
+          showAddButton={false}
         />
       </div>
 
       {showModal && (
         <>
-          {activeTab === "staff" ? (
-            <div
-              id="my_modal_1"
-              className="modal modal-open"
-              ref={showModalRef}
-            >
-              <div className="modal-box max-w-xl">
-                <StaffForm
-                  data={userData}
-                  isView={isView}
-                  isEdit={isEdit}
-                  toggleForm={toggleForm}
-                  roleList={roleList}
-                  showInvCloseModal={showModalClose}
-                  setRefreshKey={setRefreshKey}
-                />
-              </div>
-            </div>
-          ) : (
-            ""
-          )}
           {/* {activeTab === "user" ? ( */}
           <div id="my_modal_1" className="modal modal-open" ref={showModalRef}>
-            <div className="modal-box max-w-full">
+            <div className="modal-box max-w-240">
               <UserViewForm
                 data={userData}
                 isView={isView}
