@@ -161,7 +161,7 @@ body {
 }
 
 .otpInput {
-  @apply w-11 h-11 min-w-11 min-h-11 border border-accent focus-visible:border-primary rounded-lg text-xl;
+  @apply w-11 h-11 min-w-11 min-h-11  border-accent focus-visible:border-primary rounded-lg text-xl border focus:border-primary! focus:outline-none focus:ring-1 focus:ring-primary transition-all duration-300;
 }
 .otpInputGap {
   @apply w-2;
@@ -177,11 +177,13 @@ body {
   @apply font-medium bg-gray-50;
 }
 .thead th.mergeTh {
-  box-shadow: -1px -1px 0px inset rgba(0, 0, 0, 0.05),
+  box-shadow:
+    -1px -1px 0px inset rgba(0, 0, 0, 0.05),
     1px 0px 0px inset rgba(0, 0, 0, 0.05);
 }
 .thead th.colTh {
-  box-shadow: -1px -1px 0px inset rgba(0, 0, 0, 0.05),
+  box-shadow:
+    -1px -1px 0px inset rgba(0, 0, 0, 0.05),
     1px 0px 0px inset rgba(0, 0, 0, 0.05);
 }
 .thead tr {
@@ -307,7 +309,7 @@ input[type="number"] {
   @apply text-black text-sm font-semibold;
 }
 .activeTab {
-  @apply bg-primary text-white border-primary ;
+  @apply bg-primary text-white border-primary;
 }
 .inactiveTab {
   @apply bg-gray-100/0 text-primary font-medium border-gray-300 cursor-pointer;
@@ -491,7 +493,6 @@ input[type="number"] {
   fill: #666;
 }
 
-
 .rich-text-editor-wrapper .ql-toolbar .ql-picker-label {
   @apply text-gray-700;
 }
@@ -610,17 +611,17 @@ input[type="number"] {
 .react-select__control--is-disabled {
   cursor: not-allowed;
   /* opacity: 0.8; */
-  background-color: #F9F9F9 !important;
+  background-color: #f9f9f9 !important;
   height: 100% !important;
   min-height: 100% !important;
-    /* border-top-left-radius: 7px !important;
+  /* border-top-left-radius: 7px !important;
     border-bottom-left-radius: 7px !important; */
-    border-radius: 7px !important;
+  border-radius: 7px !important;
 }
 
 .join .react-select__control--is-disabled {
-    border-top-right-radius: 0px !important;
-    border-bottom-right-radius: 0px !important;
+  border-top-right-radius: 0px !important;
+  border-bottom-right-radius: 0px !important;
 }
 .react-select__value-container.css-hlgwow {
   font-weight: normal !important;
@@ -787,8 +788,14 @@ input[type="number"] {
 }
 
 #nprogress .peg {
-  box-shadow: 0 0 10px var(--color-primary), 0 0 5px var(--color-primary) !important;
+  box-shadow:
+    0 0 10px var(--color-primary),
+    0 0 5px var(--color-primary) !important;
 }
 #nprogress .spinner {
   display: none !important;
+}
+
+.authHeader {
+  @apply text-3xl font-bold text-[#344054] mb-6 text-center;
 }

@@ -68,20 +68,21 @@ function CustomReactSelect({
   const animatedComponents = makeAnimated();
 
   const customStyles: any = {
-    control: (state :any ) => ({
+    control: (base: any, state: any) => ({
+      ...base,
       alignItems: "center",
-      // backgroundColor: "#ffffff",
-      // border: "solid 1px #c6d4f9",
-      // borderRadius: "0.3rem",
       justifyContent: "space-between",
       maxHeight: "2.25rem",
       position: "relative",
       transition: "all 100ms",
       boxSizing: "border-box",
-      outline: 0,
+      outline: "none",
+      border: "none",
+      boxShadow: "none",
       display: "flex",
       fontSize: "0.75rem",
-     
+      backgroundColor: "transparent",
+      borderRadius: "10px",
     }),
     menu: (provided: any) => ({
       ...provided,
@@ -118,12 +119,11 @@ function CustomReactSelect({
               <fieldset className="fieldset relative py-0">
                 {label && (
                   <>
-                    <div className="flex">
-                      <legend className="fieldset-legend">{label}</legend>
-                      <span className="text-red-500 mt-1">{required ? (
-                        <span>*</span>
-                      ) : null}&nbsp;
-                      </span>
+                    <div className="flex items-center justify-start flex-wrap">
+                      <legend className="fieldset-legend">
+                        {label}
+                        {required ? <span className="text-red-500 ml-1">*</span> : null}
+                      </legend>
                     </div>
                   </>
                 )}
@@ -140,7 +140,7 @@ function CustomReactSelect({
                   closeMenuOnSelect={!isMulti}
                   name={name}
                   isMulti={isMulti}
-                  className={`react-select-container border  border-gray-300 rounded-lg min-h-10  bg-white ${className}`}
+                  className={`react-select-container border focus-within:outline-none! focus-within:ring-1 focus-within:ring-primary focus-within:border-primary transition-all duration-200 ease-in-out  min-h-10 bg-white ${error ? 'border-red-500 border!' : 'border-stroke-color'} ${className}`}
                   classNamePrefix="react-select"
                   menuPortalTarget={typeof window !== 'undefined' ? document.body : null}
                   menuPosition={"fixed"}
@@ -151,7 +151,7 @@ function CustomReactSelect({
                   onInputChange={onInputChange}
                   defaultValue={defaultValue}
                   styles={{
-                    menuPortal: base => ({ ...base, zIndex: 9999 })
+                    menuPortal: base => ({ ...base, zIndex: 9999 , borderRadius: "8px"})
                   }}
                 />
               </fieldset>
@@ -160,15 +160,14 @@ function CustomReactSelect({
         ) : (
           <>
             <div>
-              <fieldset className="fieldset relative rounded-lg">
+              <fieldset className="fieldset relative rounded-[10px]!">
                 {label && (
                   <>
-                    <div className="flex">
-                      <legend className="fieldset-legend">{label}</legend>
-                      <span className="text-red-500 mt-1">{required ? (
-                        <span>*</span>
-                      ) : null}&nbsp;
-                      </span>
+                    <div className="flex items-center justify-start flex-wrap">
+                      <legend className="fieldset-legend">
+                        {label}
+                        {required ? <span className="text-red-500 ml-1">*</span> : null}
+                      </legend>
                     </div>
                   </>
                 )}
@@ -194,7 +193,7 @@ function CustomReactSelect({
                   onChange={onChange}
                   name={name}
                   styles={customStyles}
-                  className={`react-select-container border border-stroke-color rounded-lg min-h-10   ${className}`}
+                  className={`react-select-container border focus-within:outline-none! focus-within:ring-1 focus-within:ring-primary focus-within:border-primary transition-all duration-200 ease-in-out rounded-lg min-h-10 bg-white ${error ? 'border-red-500 border!' : 'border-stroke-color'} ${className}`}
                   classNamePrefix="react-select"
                   isClearable={isClearable || false}
                   menuPortalTarget={typeof window !== 'undefined' ? document.body : null}
@@ -214,7 +213,7 @@ function CustomReactSelect({
           </>
         )}
 
-        {error ? <p className="text-red-500 text-xs mt-0.5">{error}</p> : null}
+        {error ? <p className="text-red-500 text-[10px] mt-0.5">{error}</p> : null}
       </div>
     </>
   );

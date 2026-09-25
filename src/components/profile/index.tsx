@@ -40,7 +40,7 @@ function Profile() {
 
   return (
     <div>
-      <div>
+      {/* <div>
           {!userData?.KYCStatus ? null : (
         <>
           <div
@@ -134,17 +134,17 @@ function Profile() {
           </div>{" "}
         </>
       )}
-      </div>
-      <div className="bg-white rounded-lg  lg:border lg:border-stroke-color p-4  lg:flex   lg:gap-8 justify-center">
+      </div> */}
+      <div className="bg-white rounded-lg mt-3 lg:border lg:border-stroke-color p-4  lg:flex   lg:gap-8 justify-center">
         <PersonalInformation
           userData={userData}
           isOrganization={isOrganization}
         />
-        <KycDocuments
+        {/* <KycDocuments
           userData={userData}
           isOrganization={isOrganization}
           getUserData={getUserData}
-        />
+        /> */}
       </div>
     </div>
   );

@@ -21,7 +21,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { FaRegEye, FaRegEyeSlash, FaShieldAlt, FaUniversity } from "react-icons/fa";
+import {
+  FaRegEye,
+  FaRegEyeSlash,
+  FaShieldAlt,
+  FaUniversity,
+} from "react-icons/fa";
 import * as yup from "yup";
 
 import CustomCheckbox from "@/commonUI/CheckBox";
@@ -34,7 +39,7 @@ const loginSchema = yup.object().shape({
     .trim()
     .matches(
       /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-      "Invalid Email "
+      "Invalid Email ",
     )
     .max(254, "Email must be less than 254 characters"),
   password: yup.string().required("Password is required"),
@@ -44,7 +49,7 @@ function LoginForm() {
   const router = useRouter();
 
   const [passwordType, setpasswordType] = useState<"text" | "password">(
-    "password"
+    "password",
   );
   const [loginLoading, setLoginLoading] = useState<boolean>(false);
 
@@ -72,23 +77,25 @@ function LoginForm() {
         setLS(USER_DATA, result.data.data.user);
         setLsUser(result.data.data);
         setCookieToken(result.data.data);
-
-        if (
-          resData?.user?.roleId !== ROLE.SUPER_ADMIN &&
-          resData?.user?.roleId !== ROLE.ADMIN
-        ) {
-          if (resData?.user?.KYCStatus === KYC_STATUS.Approved) {
-            setLS(MENU_PREFIX, result.data.data.menu || []);
-            setLS(FLAT_MENU, result.data.data.flatMenu || []);
-            router.push("/browse-item");
-          } else {
-            router.push("/profile");
-          }
-        } else {
-          setLS(MENU_PREFIX, result.data.data.menu || []);
-          setLS(FLAT_MENU, result.data.data.flatMenu || []);
-          router.push("/");
-        }
+        setLS(MENU_PREFIX, result.data.data.menu || []);
+        setLS(FLAT_MENU, result.data.data.flatMenu || []);
+        router.push("/");
+        // if (
+        //   resData?.user?.roleId !== ROLE.SUPER_ADMIN &&
+        //   resData?.user?.roleId !== ROLE.ADMIN
+        // ) {
+        //   if (resData?.user?.KYCStatus === KYC_STATUS.Approved) {
+        //     setLS(MENU_PREFIX, result.data.data.menu || []);
+        //     setLS(FLAT_MENU, result.data.data.flatMenu || []);
+        //     router.push("/browse-item");
+        //   } else {
+        //     router.push("/profile");
+        //   }
+        // } else {
+        //   setLS(MENU_PREFIX, result.data.data.menu || []);
+        //   setLS(FLAT_MENU, result.data.data.flatMenu || []);
+        //   router.push("/");
+        // }
         toastAlert("success", result.data.msg);
       }
     } catch (error) {
@@ -112,7 +119,6 @@ function LoginForm() {
       <div className="auth-container">
         <div className="auth-container-content">
           <div className="auth-content w-full">
-
             {/* Card Header */}
             <div className="text-center mb-6">
               {/* Admin portal icon badge */}
@@ -135,7 +141,10 @@ function LoginForm() {
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-1">
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="flex flex-col gap-1"
+            >
               <CustomInput
                 label="Email Address"
                 {...register("email")}

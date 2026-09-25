@@ -6,14 +6,23 @@ import CustomText from "@/commonUI/Text";
 import api from "@/utils/api";
 import {
   publicPathName,
-  REGISTRATION_STEP
+  REGISTRATION_STEP,
+  FLAT_MENU,
+  MENU_PREFIX,
+  NOTIFICATION_COUNT,
+  TOKEN_PREFIX,
+  USER_DATA
 } from "@/utils/constants";
-import { handleServerError, toastAlert } from "@/utils/helpers";
+import { handleServerError, setLS, toastAlert } from "@/utils/helpers";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import * as yup from "yup";
+import { setCookieToken } from "@/services/cookieStorageService";
+import { setLsUser } from "@/services/localStorageService";
+
 
 const schema = yup.object().shape({
   password: yup
@@ -33,6 +42,7 @@ const schema = yup.object().shape({
 
 function CreatePasswordForm({ setUserData, userData, setCurrentStep, currentStep }: any) {
 
+  const router = useRouter();
   const [passwordType, setpasswordType] = useState<"text" | "password">(
     "password"
   );
@@ -66,12 +76,30 @@ function CreatePasswordForm({ setUserData, userData, setCurrentStep, currentStep
 
       const result: any = await api.post(`/user/create-password`, paylod);
 
-      let resData: any = result.data.data;
-      if(resData) {
-        setLoginLoading(false);
-        setUserData(resData);
+      if (result.data.data) {
         toastAlert("success", "Password created successfully.");
-        setCurrentStep(REGISTRATION_STEP.KYCProsess);
+
+        // Automatically log in the user
+        const loginResult: any = await api.post(`/user/login`, {
+          email: userData.email,
+          password: values.password,
+        });
+
+        if (loginResult.data.data) {
+          setLS(TOKEN_PREFIX, loginResult.data.data.token);
+          setLS(NOTIFICATION_COUNT, loginResult.data.data.unreadCount || 0);
+          setLS(USER_DATA, loginResult.data.data.user);
+          setLsUser(loginResult.data.data);
+          setCookieToken(loginResult.data.data);
+          setLS(MENU_PREFIX, loginResult.data.data.menu || []);
+          setLS(FLAT_MENU, loginResult.data.data.flatMenu || []);
+
+          setUserData(loginResult.data.data);
+          setLoginLoading(false);
+          router.push("/dashboard");
+        } else {
+          setLoginLoading(false);
+        }
       }
     } catch (error) {
       setLoginLoading(false);
@@ -81,9 +109,6 @@ function CreatePasswordForm({ setUserData, userData, setCurrentStep, currentStep
 
   return (
     <>
-      <div className="auth-container">
-        <div className="auth-container-content">
-          <div className="auth-content">
             <div>
               <img
                 src={`${publicPathName}/logoT.png`}
@@ -163,9 +188,6 @@ function CreatePasswordForm({ setUserData, userData, setCurrentStep, currentStep
              <div className="mt-2">
                 <CustomBackButton onClick={() => setCurrentStep(REGISTRATION_STEP.ContactPersonDetail)} />
               </div>
-          </div>
-        </div>
-      </div>
     </>
   );
 }

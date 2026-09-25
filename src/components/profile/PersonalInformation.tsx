@@ -14,6 +14,7 @@ import { toastAlert } from "@/utils/helpers";
 import api from "@/utils/api";
 import { handleServerError } from "@/utils/helpers";
 import { EMAIL_REGEX, MOBILE_REGEX } from "@/utils/constants";
+import { MdOutlineCheckCircle } from "react-icons/md";
 
 const phoneRegExp = /^\d{10}$/;
 
@@ -43,25 +44,25 @@ const organizationSchema = yup.object({
   address_1: yup.string().required("Unit address is required").trim(),
   address_2: yup.string().required("Street address is required").trim(),
   address_3: yup.string().optional().trim(),
-  contactName: yup.string().required("Contact name is required").trim(),
-  contactmobile: yup
-    .string()
-    .required("Mobile number is required")
-    .matches(MOBILE_REGEX, "Enter a valid 10-digit mobile number")
-    .max(20, "Please enter valid Mobile number")
-    .trim()
-    .typeError("Please enter valid Mobile number"),
-  contactMobileCountryCode: yup
-    .string()
-    .required("Required")
-    .trim()
-    .max(15, "Please enter valid code"),
-  contactEmail: yup
-    .string()
-    .required("Required")
-    .email("Invalid Email")
-    .matches(EMAIL_REGEX, "Invalid Email "),
-  designation: yup.string().required("Designation is required").trim(),
+  // contactName: yup.string().required("Contact name is required").trim(),
+  // contactmobile: yup
+  //   .string()
+  //   .required("Mobile number is required")
+  //   .matches(MOBILE_REGEX, "Enter a valid 10-digit mobile number")
+  //   .max(20, "Please enter valid Mobile number")
+  //   .trim()
+  //   .typeError("Please enter valid Mobile number"),
+  // contactMobileCountryCode: yup
+  //   .string()
+  //   .required("Required")
+  //   .trim()
+  //   .max(15, "Please enter valid code"),
+  // contactEmail: yup
+  //   .string()
+  //   .required("Required")
+  //   .email("Invalid Email")
+  //   .matches(EMAIL_REGEX, "Invalid Email "),
+  // designation: yup.string().required("Designation is required").trim(),
 });
 
 // Individual schema (from registerYourself)
@@ -126,11 +127,11 @@ function PersonalInformation({ userData, isOrganization }: any) {
         address_1: userData?.address_1 || "",
         address_2: userData?.address_2 || "",
         address_3: userData?.address_3 || "",
-        contactName: userData?.contactName || "",
-        contactmobile: userData?.contactmobile || "",
-        contactMobileCountryCode: userData?.contactMobileCountryCode || "",
-        contactEmail: userData?.contactEmail || "",
-        designation: userData?.designation || "",
+        // contactName: userData?.contactName || "",
+        // contactmobile: userData?.contactmobile || "",
+        // contactMobileCountryCode: userData?.contactMobileCountryCode || "",
+        // contactEmail: userData?.contactEmail || "",
+        // designation: userData?.designation || "",
       }),
       [userData]
     ),
@@ -246,7 +247,7 @@ function PersonalInformation({ userData, isOrganization }: any) {
   // console.log(watch("mobileCountryCode"), "mobileCountryCode");
 
   return (
-    <div className="lg:w-[60%] lg:border-r lg:pr-5 border-stroke-color">
+    <div className="lg:w-[80%] lg:border lg:p-6 border-stroke-color rounded-lg">
       {/* <div>
         <CustomText className="text-sm text-red-600 mb-6">
           Note: You will not have any access until your KYC is approved.
@@ -264,14 +265,14 @@ function PersonalInformation({ userData, isOrganization }: any) {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 w-full">
             {/* First Row */}
             <div className="flex flex-col md:flex-row gap-4 w-full">
-              <div className="w-full">
+              {/* <div className="w-full">
                 <CustomInput
                   label="Type"
                   value={watch("userType")}
                   disabled={true}
                   required
                 />
-              </div>
+              </div> */}
               <div className="w-full">
                 <CustomInput
                   label="Name"
@@ -410,51 +411,7 @@ function PersonalInformation({ userData, isOrganization }: any) {
                   required
                 />
               </div>
-              {/* <div className="w-full">
-                <CustomReactSelect
-                  label="State"
-                  placeholder="select"
-                  items={stateList}
-                  bindName="stateName"
-                  bindValue="id"
-                  {...register("stateId")}
-                  onChange={(selectedOption) => {
-                    setValue("stateId", selectedOption?.id, {
-                      shouldValidate: true,
-                    });
-                    setValue("cityId", null);
-                    fetchCities(selectedOption?.id);
-                  }}
-                  value={watch("stateId")}
-                  error={errors.stateId?.message}
-                  required
-                  disabled={userData?.KYCStatus === "Approved"}
-                />
-              </div>
-              <div className="w-full">
-                <CustomReactSelect
-                  label="City"
-                  placeholder="select city"
-                  items={cityList}
-                  bindName="cityName"
-                  bindValue="id"
-                  {...register("cityId")}
-                  onChange={(selectedOption) => {
-                    setValue("cityId", selectedOption?.id, {
-                      shouldValidate: true,
-                    });
-                  }}
-                  value={watch("cityId")}
-                  error={errors.cityId?.message}
-                  required
-                  disabled={userData?.KYCStatus === "Approved"}
-                />
-              </div> */}
-            </div>
-
-            {/* Third Row */}
-            <div className="flex flex-col md:flex-row gap-4 w-full">
-              <div className="w-full">
+               <div className="w-full">
                 <CustomInput
                   label="Address (Unit No, Building Name)"
                   placeholder="enter unit no. and building name"
@@ -464,6 +421,10 @@ function PersonalInformation({ userData, isOrganization }: any) {
                   disabled={userData?.KYCStatus === "Approved"}
                 />
               </div>
+            </div>
+
+            {/* Third Row */}
+            <div className="flex flex-col md:flex-row gap-4 w-full">
               <div className="w-full">
                 <CustomInput
                   label="Address (Street, Area)"
@@ -486,7 +447,7 @@ function PersonalInformation({ userData, isOrganization }: any) {
             </div>
 
             {/* Fifth Row */}
-            {isOrganization && (
+            {/* {isOrganization && (
               <>
                 <div className="flex flex-col md:flex-row gap-4 w-full">
                   <div className="w-full">
@@ -506,15 +467,6 @@ function PersonalInformation({ userData, isOrganization }: any) {
                     </label>
                     <div className="join w-full">
                       <div className="w-36!">
-                        {/* <CustomInput
-                          // label="Mobile Number"
-                          {...register("contactMobileCountryCode")}
-                          required
-                          placeholder="code"
-                          error={errors.contactMobileCountryCode?.message}
-                          className="join-item !rounded-r-none !border-r-0"
-                          disabled={userData?.KYCStatus === "Approved"}
-                        /> */}
                         <CustomReactSelect
                           placeholder="select"
                           items={countryCodeList}
@@ -572,7 +524,7 @@ function PersonalInformation({ userData, isOrganization }: any) {
                   </div>
                 </div>
               </>
-            )}
+            )} */}
 
             {/* Update Button */}
             {userData?.KYCStatus !== "Approved" && (
@@ -583,7 +535,7 @@ function PersonalInformation({ userData, isOrganization }: any) {
                   className="bg-primary text-white px-8 py-2 rounded-lg hover:bg-primary/90"
                   disabled={userData?.KYCStatus === "Approved"}
                 >
-                  Update
+                  Update Profile <MdOutlineCheckCircle />
                 </CustomButton>
               </div>
             )}

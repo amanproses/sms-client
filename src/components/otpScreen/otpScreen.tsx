@@ -11,6 +11,7 @@ import {
 import { handleServerError, toastAlert } from "@/utils/helpers";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { FaArrowRight, FaCheckCircle } from "react-icons/fa";
 import OtpInput from "react-otp-input";
 
 function OtpScreen({
@@ -111,10 +112,8 @@ function OtpScreen({
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-container-content">
-        <div className="auth-content">
-          <div className="mt-5 mb-2 rounded-3xl">
+    <>
+          <div className="mt-10 rounded-3xl">
             {/* <div>
               <img
                 src={`${publicPathName}/logoT.png`}
@@ -122,7 +121,7 @@ function OtpScreen({
               />
             </div> */}
             <div>
-              <CustomText className=" mb-0 auth-header">
+              <CustomText className=" mb-0 mt-5 auth-header">
                 Email OTP Verification
               </CustomText>
               <CustomText className="mb-5 text-sm font-base text-secondary-content">
@@ -145,19 +144,20 @@ function OtpScreen({
                     numInputs={6}
                     renderSeparator={<span className="otpInputGap"></span>}
                     renderInput={(props) => (
-                      <input {...props} className="otpInput" />
+                      <input 
+                        {...props} 
+                        className="otpInput border-stroke!" 
+                      />
                     )}
                     inputType={"number"}
                     shouldAutoFocus={true}
                     inputStyle={{
-                      border: "1px solid #DFE6F1",
                       borderRadius: "8px",
                       width: "100%",
-                      //   outline: "1px solid #000000",
                       height: "60px",
                       margin: "0.30rem",
                       fontSize: "22px",
-                      color: "gray  ",
+                      color: "gray",
                       fontWeight: "400",
                       caretColor: "blue",
                     }}
@@ -171,12 +171,14 @@ function OtpScreen({
                     Your OTP - {userData?.OTP}
                   </div>
                 ) : null}
-                <div className="text-red-600 text-center mt-4 cursor-pointer">
-                  Time Remaining: {formatTime(timer)}s
+                {timer > 0 && (
+                <div className="text-red-600 text-center mt-4  text-xs ">
+                  You can request the OTP again in {formatTime(timer)}s
                 </div>
+                )}
                 {timer === 0 && (
                   <div
-                    className="text-accent-content text-sm text-end my-4 cursor-pointer"
+                    className="text-accent-content text-sm text-end my-4 cursor-pointer hover:underline hover:text-primary transition-all duration-200"
                     onClick={handleResendOTP}
                   >
                     Resend OTP
@@ -195,24 +197,23 @@ function OtpScreen({
                     type="submit"
                     loading={loading}
                   >
-                    Continue
+                    Continue <FaArrowRight />
                   </CustomButton>
                 </div>
               </div>
             </form>
           </div>
 
-        <div className="mt-4">
+        <div className="mt-4 ">
           <CustomBackButton
             onClick={() => {
               setCurrentStep(REGISTRATION_STEP.ContactPersonDetail),
                 setTimer(0);
             }}
+            className="w-15!"
           />
         </div>
-        </div>
-      </div>
-    </div>
+    </>
   );
 }
 

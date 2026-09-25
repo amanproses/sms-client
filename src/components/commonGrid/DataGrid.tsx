@@ -530,7 +530,7 @@ function DataGrid({
   };
 
   // COMPONENT RENDER
-
+  console.log(dataList, "dataList>>>>>>>>>>>>>>>>>>>>>>>>");
   return (
     <>
       <div className="p-0">

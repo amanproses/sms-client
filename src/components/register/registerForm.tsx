@@ -1,64 +1,65 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { publicPathName, REGISTRATION_STEP } from "@/utils/constants";
 import RegisterYourself from "./components/registerYourself";
-import RegisterOrganization from "./components/registerOrganization";
 import OtpScreen from "../otpScreen/otpScreen";
 import CreatePasswordForm from "../createPassword/createPassword";
-import KycList from "@/commonUI/KycList";
-import KycOrganizationForm from "../kyc/organization/kycOrganizationForm";
-import KycIndividualForm from "../kyc/individual/kycIndividualForm";
+import Stepper from "@/commonUI/Stepper";
 
 function RegisterForm() {
   const [activeTab, setActiveTab] = useState("Organization");
-  const [currentStep, setCurrentStep] = useState(REGISTRATION_STEP.PersonalDetail);
+  const [currentStep, setCurrentStep] = useState(
+    REGISTRATION_STEP.PersonalDetail,
+  );
   const [userData, setUserData] = useState<any>({});
 
+  const stepperSteps = [
+    { label: "Details" },
+    { label: "Verification" },
+    { label: "Password" }
+  ];
+
+  const getActiveStep = () => {
+    if (currentStep === REGISTRATION_STEP.PersonalDetail || currentStep === REGISTRATION_STEP.ContactPersonDetail) return 1;
+    if (currentStep === REGISTRATION_STEP.OTPVerify) return 2;
+    if (currentStep === REGISTRATION_STEP.CreatePassword) return 3;
+    return 1;
+  };
+
+  const handleStepClick = (stepIndex: number) => {
+    if (stepIndex === 1) setCurrentStep(REGISTRATION_STEP.PersonalDetail);
+    if (stepIndex === 2) setCurrentStep(REGISTRATION_STEP.OTPVerify);
+    if (stepIndex === 3) setCurrentStep(REGISTRATION_STEP.CreatePassword);
+  };
+
   return (
-    <>
-      {(currentStep === REGISTRATION_STEP.PersonalDetail || currentStep === REGISTRATION_STEP.ContactPersonDetail) && (
-        <div className="auth-container overflow-y-auto">
-          <div className="auth-container-content !block pt-0">
-            <div className="auth-content ">
-              <div>
-                <img
-                  src={`${publicPathName}/logoT.png`}
-                  className="h-16 mx-auto md:hidden"
-                />
-              </div>
+    <div className="auth-container overflow-y-auto">
+      <div className="auth-container-content block! pt-0">
+        <div className="auth-content ">
+          <div>
+            <img
+              src={`${publicPathName}/logoT.png`}
+              className="h-16 mx-auto md:hidden"
+            />
+          </div>
+          
+          <div className="authHeader">Register Yourself</div>
 
-              {/* Tab Navigation */}
-              <div className="flex mb-2 mt-4 sm:mt-0 py-0 bg-white border rounded-lg border-gray-300">
-                <button
-                  type="button"
-                  className={`flex-1 py-3 px-1 text-sm font-medium rounded-l-lg border-0  ${
-                    activeTab === "Organization" ? "activeTab rounded-r-lg" : "inactiveTab"
-                  }`}
-                  onClick={() => setActiveTab("Organization")}
-                >
-                  Register Your Organization
-                </button>
-                <button
-                  type="button"
-                  className={`flex-1 py-3 px-1 text-sm font-medium rounded-r-lg border-0 ${
-                    activeTab === "Induavisual" ? "activeTab rounded-l-lg" : "inactiveTab"
-                  }`}
-                  onClick={() => setActiveTab("Induavisual")}
-                >
-                  Register Yourself
-                </button>
-              </div>
+          <Stepper steps={stepperSteps} activeStep={getActiveStep()} onStepClick={handleStepClick} />
 
-              {activeTab === "Induavisual" && (
-                <RegisterYourself
-                  setCurrentStep={setCurrentStep}
-                  currentStep={currentStep}
-                  setUserData={setUserData}
-                  userData={userData}
-                />
-              )}
+          {(currentStep === REGISTRATION_STEP.PersonalDetail ||
+            currentStep === REGISTRATION_STEP.ContactPersonDetail) && (
+            <>
+              {/* {activeTab === "Induavisual" && ( */}
+              <RegisterYourself
+                setCurrentStep={setCurrentStep}
+                currentStep={currentStep}
+                setUserData={setUserData}
+                userData={userData}
+              />
+              {/* )} */}
 
-              {activeTab === "Organization" && (
+              {/* {activeTab === "Organization" && (
                 <>
                   <div className="">
                     <RegisterOrganization
@@ -69,48 +70,50 @@ function RegisterForm() {
                     />
                   </div>
                 </>
-              )}
-            </div>
-          </div>
+              )} */}
+            </>
+          )}
+
+          {currentStep === REGISTRATION_STEP.OTPVerify && (
+            <OtpScreen
+              setUserData={setUserData}
+              userData={userData}
+              setCurrentStep={setCurrentStep}
+              currentStep={currentStep}
+            />
+          )}
+
+          {currentStep === REGISTRATION_STEP.CreatePassword && (
+            <CreatePasswordForm
+              setUserData={setUserData}
+              userData={userData}
+              setCurrentStep={setCurrentStep}
+              currentStep={currentStep}
+            />
+          )}
+
+          {/* {currentStep === REGISTRATION_STEP.KYCProsess &&
+            activeTab === "Organization" && (
+              <KycOrganizationForm
+                setUserData={setUserData}
+                userData={userData}
+                setCurrentStep={setCurrentStep}
+                currentStep={currentStep}
+              />
+            )}
+
+          {currentStep === REGISTRATION_STEP.KYCProsess &&
+            activeTab === "Induavisual" && (
+              <KycIndividualForm
+                setUserData={setUserData}
+                userData={userData}
+                setCurrentStep={setCurrentStep}
+                currentStep={currentStep}
+              />
+            )} */}
         </div>
-      )}
-
-      {currentStep === REGISTRATION_STEP.OTPVerify && (
-        <OtpScreen
-          setUserData={setUserData}
-          userData={userData}
-          setCurrentStep={setCurrentStep}
-          currentStep={currentStep}
-        />
-      )}
-
-      {currentStep === REGISTRATION_STEP.CreatePassword && (
-        <CreatePasswordForm
-          setUserData={setUserData}
-          userData={userData}
-          setCurrentStep={setCurrentStep}
-          currentStep={currentStep}
-        />
-      )}
-
-      {currentStep === REGISTRATION_STEP.KYCProsess && activeTab === "Organization" && (
-        <KycOrganizationForm
-          setUserData={setUserData}
-          userData={userData}
-          setCurrentStep={setCurrentStep}
-          currentStep={currentStep}
-        />
-      )}
-
-      {currentStep === REGISTRATION_STEP.KYCProsess && activeTab === "Induavisual" && (
-        <KycIndividualForm
-          setUserData={setUserData}
-          userData={userData}
-          setCurrentStep={setCurrentStep}
-          currentStep={currentStep}
-        />
-      )}
-    </>
+      </div>
+    </div>
   );
 }
 

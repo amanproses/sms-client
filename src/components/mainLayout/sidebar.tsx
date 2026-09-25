@@ -43,153 +43,6 @@ import * as IoIcons from "react-icons/io";
 import Logo from "./Logo";
 import { HiOutlineBars3CenterLeft } from "react-icons/hi2";
 
-let sidebarMenuList = [
-  {
-    id: 1,
-    title: "Dashboard",
-    icon: "BiGridAlt",
-    link: "/",
-    children: [],
-  },
-  {
-    id: 2,
-    title: "User Management",
-    icon: "FiUsers",
-    children: [
-      {
-        id: 21,
-        title: "Role",
-        icon: "FiUserCheck",
-        link: "/user-management/role",
-      },
-      {
-        id: 22,
-        title: "Permissions",
-        icon: "FiShield",
-        link: "/user-management/permission",
-      },
-      {
-        id: 23,
-        title: "OB User",
-        icon: "FiUser",
-        link: "/user-management/user",
-      },
-    ],
-  },
-  {
-    id: 3,
-    title: "Location",
-    icon: "FiMapPin",
-    link: "/location-management",
-    children: [],
-  },
-  {
-    id: 4,
-    title: "My Contributions",
-    icon: "FiPackage",
-    link: "/my-contribution",
-    children: [],
-  },
-  {
-    id: 5,
-    title: "My Contributions",
-    icon: "FiUser",
-    link: "/my-contributions",
-    children: [],
-  },
-  {
-    id: 6,
-    title: "Templates",
-    icon: "FiFileText",
-    link: "/templates",
-    children: [],
-  },
-  //   {
-  //   id: 4,
-  //   title: "OB Catalogue",
-  //   icon: "FiBook",
-  //   children: [
-  //     {
-  //       id: 41,
-  //       title: "OB Manufacturer",
-  //       icon: "FiTool",
-  //       link: "/catalouge/ob-manufacture",
-  //     },
-  //     {
-  //       id: 42,
-  //       title: "OB Product Type",
-  //       icon: "FiPackage",
-  //       link: "/catalouge/ob-product-type",
-  //     },
-  //     {
-  //       id: 43,
-  //       title: "OB Products",
-  //       icon: "FiBox",
-  //       link: "/catalouge/ob-products",
-  //     },
-  //     {
-  //       id: 44,
-  //       title: "Enquiries",
-  //       icon: "FiMessageSquare",
-  //       link: "/catalouge/enquiries",
-  //     },
-  //   ],
-  // },
-  // {
-  //   id: 5,
-  //   title: "Boat Owners",
-  //   icon: "FiAnchor",
-  //   link: "/boat-owners",
-  //   children: [],
-  // },
-  // {
-  //   id: 6,
-  //   title: "Boat Operators",
-  //   icon: "FiNavigation",
-  //   link: "/boat-operators",
-  //   children: [],
-  // },
-  // {
-  //   id: 7,
-  //   title: "Customers",
-  //   icon: "FiUsers",
-  //   link: "/customers",
-  //   children: [],
-  // },
-  // {
-  //   id: 8,
-  //   title: "Payment",
-  //   icon: "FiCreditCard",
-  //   link: "/payments",
-  //   children: [],
-  // },
-  // {
-  //   id: 9,
-  //   title: "Analytical Report",
-  //   icon: "MdInsertChartOutlined",
-  //   children: [
-  //     {
-  //       id: 91,
-  //       title: "GST Report",
-  //       icon: "FiFileText",
-  //       link: "/analytics-reports/gst-report",
-  //     },
-  //     {
-  //       id: 92,
-  //       title: "Commission Report",
-  //       icon: "FiPercent",
-  //       link: "/analytics-reports/commission-report",
-  //     },
-  //     {
-  //       id: 93,
-  //       title: "Revenue Report",
-  //       icon: "FiDollarSign",
-  //       link: "/analytics-reports/revanue-report",
-  //     },
-  //   ],
-  // },
-];
-
 export default function Sidebar({
   toggleSidebar,
   collapsed,
@@ -222,19 +75,19 @@ export default function Sidebar({
   // }, []);
 
   useEffect(() => {
-  const handleResize = () => {
-    const isMobile = window.innerWidth <= 768;
-    setIsMobileView(isMobile);
-    // Collapse sidebar by default on mobile
-    if (isMobile && !collapsed) {
-      toggleSidebar();
-    }
-  };
-  
-  handleResize(); // set on load
-  window.addEventListener("resize", handleResize);
-  return () => window.removeEventListener("resize", handleResize);
-}, []);
+    const handleResize = () => {
+      const isMobile = window.innerWidth <= 768;
+      setIsMobileView(isMobile);
+      // Collapse sidebar by default on mobile
+      if (isMobile && !collapsed) {
+        toggleSidebar();
+      }
+    };
+
+    handleResize(); // set on load
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     getMenuList();
@@ -348,14 +201,16 @@ export default function Sidebar({
           >
             {collapsed ? (
               <>
-                {(user?.KYCStatus === "Approved" || user?.roleId === ROLE.SUPER_ADMIN || user?.roleId === ROLE.ADMIN) && (
-                  <div className="text-left" onClick={toggleSidebar}>
-                    <HiOutlineBars3CenterLeft
-                      color="primary"
-                      className="cursor-pointer p-3 w-12 h-12 "
-                    />
-                  </div>
-                )}
+                {/* {(user?.KYCStatus === "Approved" ||
+                  user?.roleId === ROLE.SUPER_ADMIN ||
+                  user?.roleId === ROLE.ADMIN) && ( */}
+                <div className="text-left" onClick={toggleSidebar}>
+                  <HiOutlineBars3CenterLeft
+                    color="primary"
+                    className="cursor-pointer p-3 w-12 h-12 "
+                  />
+                </div>
+                {/* )} */}
               </>
             ) : (
               <div className="flex justify-between">
@@ -364,14 +219,16 @@ export default function Sidebar({
                     <Logo link={`${publicPathName}/logoT.png`} />
                   </Link>
                 </div>
-                {(user?.KYCStatus === "Approved" || user?.roleId === ROLE.SUPER_ADMIN || user?.roleId === ROLE.ADMIN) && (
-                  <div className="text-left" onClick={toggleSidebar}>
-                    <HiOutlineBars3CenterLeft
-                      color="primary"
-                      className="cursor-pointer p-3 w-12 h-12 "
-                    />
-                  </div>
-                )}
+                {/* {(user?.KYCStatus === "Approved" ||
+                  user?.roleId === ROLE.SUPER_ADMIN ||
+                  user?.roleId === ROLE.ADMIN) && ( */}
+                <div className="text-left" onClick={toggleSidebar}>
+                  <HiOutlineBars3CenterLeft
+                    color="primary"
+                    className="cursor-pointer p-3 w-12 h-12 "
+                  />
+                </div>
+                {/* )} */}
               </div>
             )}
 
@@ -439,7 +296,7 @@ export default function Sidebar({
                                       </div>
                                     </Link>
                                   </li>
-                                )
+                                ),
                               )}
                             </ul>
                           </details>
@@ -548,7 +405,7 @@ export default function Sidebar({
                                     </div>
                                   </Link>
                                 </li>
-                              )
+                              ),
                             )}
                           </ul>
                         </details>
