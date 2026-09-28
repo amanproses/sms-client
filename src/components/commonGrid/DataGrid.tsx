@@ -90,7 +90,7 @@ const fetcher = async (
   page: number,
   limit: number | "All",
   gridsSearchFilter: any,
-  sortOrder: any
+  sortOrder: any,
 ) =>
   api
     .get(url, {
@@ -171,7 +171,7 @@ function DataGrid({
   // Filter state - separate input and actual filter values
   const [inputFilters, setInputFilters] = useState<any>(extraFilters || {});
   const [gridsSearchFilter, setGridsSearchFilter] = useState<any>(
-    extraFilters || false
+    extraFilters || false,
   );
   const [showFilter, setShowFilter] = useState(false);
 
@@ -201,7 +201,7 @@ function DataGrid({
           : prev.sort === "desc"
             ? false
             : { name: keyName, sort: "asc" }
-        : { name: keyName, sort: "asc" }
+        : { name: keyName, sort: "asc" },
     );
   };
 
@@ -270,7 +270,7 @@ function DataGrid({
       setAllSelectedRecords((prev) => {
         const currentIds = prev.map((r) => r.id);
         const newRecords = dataList.filter(
-          (record: any) => !currentIds.includes(record.id)
+          (record: any) => !currentIds.includes(record.id),
         );
         return [...prev, ...newRecords];
       });
@@ -346,11 +346,11 @@ function DataGrid({
       isPaused: () => !apiEndPoint,
       revalidateOnFocus: true,
       shouldRetryOnError: false,
-    }
+    },
   );
   const totalCount = data?.count || tableDataList?.length || 0;
   const dataList = data?.rows || tableDataList || [];
-  
+
   // SIDE EFFECTS AND USEEFFECT HOOKS
 
   // Handle external filters
@@ -467,7 +467,7 @@ function DataGrid({
     const visibleColumns = exportColumns.filter((col) => col.show);
     if (visibleColumns.length === 0) {
       console.warn(
-        "No visible columns found, marking all columns as visible for export"
+        "No visible columns found, marking all columns as visible for export",
       );
       exportColumns.forEach((col) => (col.show = true));
     }
@@ -539,7 +539,7 @@ function DataGrid({
         <div
           className={`${
             pageName && permission?.add ? "justify-end " : ""
-            } header-section bg-pageBackground/0 flex items-end `}
+          } header-section bg-pageBackground/0 flex items-end `}
         >
           {pageName ? (
             <div className="text-start items-start my-1">
@@ -549,22 +549,19 @@ function DataGrid({
             <div></div>
           )}
           <div className="flex justify-between  ">
-            <div
-              className={`flex justify-between items-end gap-2 `}
-            >
+            <div className={`flex justify-between items-end gap-2 `}>
               {showStatusInfoBtn && (
                 <div className="tooltip tooltip-left " data-tip="Status Info">
                   <CustomButton
                     className="flex px-2 text-primary! normal-case bg-white border! border-stroke-color "
                     onClick={() => showModalOpen()}
                   >
-                     Status Info
+                    Status Info
                     <BsInfoCircle className="text-primary text-xl" />
                     {/* <RiLayoutColumnLine className="text-primary text-xl" /> */}
                   </CustomButton>
                 </div>
               )}
-
 
               {showExport && (
                 <div className="tooltip tooltip-left " data-tip="Export">
@@ -651,7 +648,7 @@ function DataGrid({
                 <CustomButton
                   className={`text-sm my-0 flex items-center text-white ${
                     pageName === "Staff" ? "ml-2" : "ml-0"
-                    }`}
+                  }`}
                   onClick={(e) => {
                     toggleForm("add");
                   }}
@@ -666,9 +663,9 @@ function DataGrid({
         <div
           className={`${
             showExport || showFilters
-            ? "border-0 bg-white border-border rounded-xl mx-3 md:mx-0"
-            : ""
-            } `}
+              ? "border-0 bg-white border-border rounded-xl mx-3 md:mx-0"
+              : ""
+          } `}
         >
           {/* <div
             className={`flex justify-end items-end gap-2 ${
@@ -787,7 +784,7 @@ function DataGrid({
               <div
                 className={`tableContainer tableshadow  ${
                   height ? height : "xl:h-[calc(100vh-230px)]"
-                  }`}
+                }`}
               >
                 <table className={`table table-pin-rows w-full text-sm`}>
                   {/* TABLE HEADER */}
@@ -891,7 +888,7 @@ function DataGrid({
                                         onChange={(selected) => {
                                           handleFilter_Search(
                                             filterField,
-                                            selected?.[header?.bindValue]
+                                            selected?.[header?.bindValue],
                                           );
                                         }}
                                         className={
@@ -910,13 +907,13 @@ function DataGrid({
                                             }
                                             className={`min-w-28 ${
                                               header?.type === "date"
-                                              ? "min-w-36"
-                                              : ""
-                                              }`}
+                                                ? "min-w-36"
+                                                : ""
+                                            }`}
                                             onChange={(e) =>
                                               handleFilter_Search(
                                                 e.target.name,
-                                                e.target.value
+                                                e.target.value,
                                               )
                                             }
                                             placeholder="Search"
@@ -929,7 +926,7 @@ function DataGrid({
                                                   onClick={() =>
                                                     handleFilter_Search(
                                                       filterField,
-                                                      ""
+                                                      "",
                                                     )
                                                   }
                                                 />
@@ -953,7 +950,9 @@ function DataGrid({
                           className=" w-[100px] min-w-[100px] max-w-[100px] lg:right-0 p-3 transition-colors rounded-tr-lg border-0 border-t-0 align-top! bg-[#F7F7F7] 
                     sticky top-0 z-10 "
                         >
-                          <CustomText className={`flex items-center tableTitle  ${actionButtons?.length > 1 ? "justify-start" : "justify-center"} `}>
+                          <CustomText
+                            className={`flex items-center tableTitle  ${actionButtons?.length > 1 ? "justify-start" : "justify-center"} `}
+                          >
                             Action
                           </CustomText>
                         </th>
@@ -1010,12 +1009,12 @@ function DataGrid({
                                   // Handle nested properties like "role.roleName"
                                   const value = dataField.includes(".")
                                     ? dataField
-                                      .split(".")
-                                      .reduce(
-                                        (obj: any, prop: string) =>
-                                          obj?.[prop],
-                                        d
-                                      )
+                                        .split(".")
+                                        .reduce(
+                                          (obj: any, prop: string) =>
+                                            obj?.[prop],
+                                          d,
+                                        )
                                     : d?.[dataField];
 
                                   let tooltip = header?.tooltip
@@ -1027,10 +1026,10 @@ function DataGrid({
                                   return (
                                     <td
                                       className={`${clsx(
-                                        header?.className
+                                        header?.className,
                                       )} pr-2 ${
                                         onRowClick ? "cursor-pointer" : ""
-                                        }`}
+                                      }`}
                                       key={`${header.fieldName}-${index} `}
                                       onClick={() =>
                                         onRowClick && onRowClick(d)
@@ -1039,13 +1038,13 @@ function DataGrid({
                                       <div
                                         className={`inline-block innerTableText ${
                                           header.dataClass
-                                          ? header.dataClass(d)
-                                          : ""
+                                            ? header.dataClass(d)
+                                            : ""
                                         } ${
                                           tooltip
                                             ? "  line-clamp-1 max-w-60 truncate"
                                             : ""
-                                          }`}
+                                        }`}
                                         title={
                                           tooltip ? value || def_value : ""
                                         }
@@ -1062,8 +1061,12 @@ function DataGrid({
 
                                 {/* Action buttons */}
                                 {actionButtons && actionButtons?.length > 0 ? (
-                                  <td className={`transition-colors bg-white lg:sticky lg:z-0 lg:right-0 w-[170px] min-w-[170px] max-w-[100px] border-blue-gray-50 px-2`}>
-                                    <div className={`flex gap-2 ${actionButtons?.length > 1 ? "justify-start" : "justify-center"}`}>
+                                  <td
+                                    className={`transition-colors bg-white lg:sticky lg:z-0 lg:right-0 w-[170px] min-w-[170px] max-w-[100px] border-blue-gray-50 px-2`}
+                                  >
+                                    <div
+                                      className={`flex gap-2 ${actionButtons?.length > 1 ? "justify-start" : "justify-center"}`}
+                                    >
                                       {actionButtons?.map((btn, index) => {
                                         // const value = actionShowHandler(
                                         //   btn?.title,
@@ -1092,7 +1095,7 @@ function DataGrid({
                                                 } else {
                                                   clickOnAction?.(
                                                     btn?.title,
-                                                    d
+                                                    d,
                                                   );
                                                 }
                                               }}
@@ -1100,8 +1103,8 @@ function DataGrid({
                                               <div
                                                 className={`text-lg ${
                                                   btn?.title === "Delete"
-                                                  ? "text-red-500"
-                                                  : "text-secondary"
+                                                    ? "text-red-500"
+                                                    : "text-secondary"
                                                 } border rounded-md p-1 border-stroke-color`}
                                               >
                                                 {btn.icon}
@@ -1120,17 +1123,42 @@ function DataGrid({
                     ) : (
                       <tr>
                         <td
-                          className="text-center font-semibold text-gray-500 py-4"
+                          className="text-center py-16"
                           colSpan={
                             columns.length +
                             (checkbox ? 1 : 0) +
                             (actionButtons && actionButtons?.length > 0 ? 1 : 0)
                           }
                         >
-                          <div className="flex flex-col justify-center items-center gap-2">
-                            <ImFileText2 className="text-5xl opacity-65" />
-                            <div>No data found !!!</div>
+                          <div className="flex flex-col items-center gap-3 animate-[emptyFadeIn_0.4s_ease-out]">
+                            <div className="relative flex items-center justify-center w-16 h-16 rounded-full bg-gray-100">
+                              <div className="absolute inset-0 rounded-full border border-gray-200 scale-[1.35] opacity-60" />
+                              <ImFileText2 className="text-2xl text-gray-400" />
+                            </div>
+
+                            <div className="flex flex-col items-center gap-1">
+                              <span className="text-sm font-medium text-gray-600">
+                                No data found
+                              </span>
+                              <span className="text-xs text-gray-400">
+                                Nothing to show here yet — try adjusting your
+                                filters or check back later.
+                              </span>
+                            </div>
                           </div>
+
+                          <style jsx>{`
+                            @keyframes emptyFadeIn {
+                              from {
+                                opacity: 0;
+                                transform: translateY(4px);
+                              }
+                              to {
+                                opacity: 1;
+                                transform: translateY(0);
+                              }
+                            }
+                          `}</style>
                         </td>
                       </tr>
                     )}
@@ -1173,13 +1201,11 @@ function DataGrid({
             setisDialogOpen(false);
           }}
         />
-      </Modal >
+      </Modal>
       {/* STATUS INFO  MODAL */}
       {showModal && (
         <div id="my_modal_1" className="modal modal-open" ref={showModalRef}>
-          <StatusModal
-            showCloseModal={showModalClose}
-          />
+          <StatusModal showCloseModal={showModalClose} />
         </div>
       )}
     </>

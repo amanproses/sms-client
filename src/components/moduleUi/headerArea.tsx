@@ -10,7 +10,7 @@ export default function HeaderArea({ title, children, user, collapsed }: any) {
     // <div className="flex justify-between mt-8 flex-col gap-2 sm:flex-row">
     <div className="flex justify-between items-center mt-0 flex-row gap-2 ">
       {/* {(user?.KYCStatus !== "Approved" && user?.roleId !== ROLE.SUPER_ADMIN && user?.roleId !== ROLE.ADMIN) && ( */}
-      <div className="cursor-pointer p-3 w-60 h-16">
+      <div className="cursor-pointer hidden  p-3 w-60 h-16">
         <Link href="/">
           <Logo link={`${publicPathName}/logoT.png`} />
         </Link>

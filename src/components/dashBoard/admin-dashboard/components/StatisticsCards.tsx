@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import CustomText from "@/commonUI/Text";
-import { FiUsers, FiPackage, FiDollarSign, FiClock } from "react-icons/fi";
+import { FiUsers, FiPackage, FiDollarSign, FiClock, FiCheckCircle } from "react-icons/fi";
 import { HiOutlineTrendingUp, HiOutlineTrendingDown } from "react-icons/hi";
 import { RxCross1 } from "react-icons/rx";
 import api from "@/utils/api";
@@ -31,62 +31,32 @@ const StatCard: any = ({
 }: any) => {
   return (
     <div
-      className={`${bgColor} rounded-lg p-4 shadow-sm border border-gray-100 relative overflow-hidden`}
+      className={`${bgColor} rounded-2xl p-6 shadow-[0_2px_10px_rgb(0,0,0,0.04)] hover:shadow-[0_10px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 border border-gray-100 relative overflow-hidden group`}
     >
-      <div className="flex items-start justify-between">
+      {/* Decorative gradient blob on hover */}
+      <div className="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-gradient-to-br from-current to-transparent opacity-0 group-hover:opacity-[0.03] transition-opacity duration-500 rounded-full blur-2xl pointer-events-none"></div>
+
+      <div className="flex items-start justify-between relative z-10">
         {/* Left side content */}
         <div className="flex-1">
-          <CustomText className="text-sm font-medium text-gray-600 mb-2">
+          <CustomText className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">
             {title}
           </CustomText>
           <div className="flex items-center gap-2">
-            <CustomText className="text-2xl font-bold text-textPrimary mb-1">
-              {typeof value === "number" ? value.toLocaleString() : value}
+            <CustomText className="text-3xl font-extrabold text-gray-800 mb-1">
+              {typeof value === "number" ? value.toLocaleString() : value || "0"}
             </CustomText>
           </div>
-          <CustomText className="text-xs text-gray-500 mt-1">
+          <CustomText className="text-xs text-gray-400 mt-2 font-medium">
             {description}
           </CustomText>
         </div>
 
-        {/* Right side mini chart */}
+        {/* Right side icon */}
         <div
-          className={`w-12 h-12 ml-4 flex justify-center items-center rounded-md ${iconColor}`}
+          className={`w-14 h-14 ml-4 flex justify-center items-center rounded-2xl shadow-sm group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 ${iconColor}`}
         >
           {icon}
-          {/* <svg
-            width="64"
-            height="48"
-            viewBox="0 0 64 48"
-            className="text-green-400"
-          >
-            <defs>
-              <linearGradient
-                id={`gradient-${title.replace(/\s+/g, "")}`}
-                x1="0%"
-                y1="0%"
-                x2="0%"
-                y2="100%"
-              >
-                <stop offset="0%" stopColor="currentColor" stopOpacity="0.3" />
-                <stop
-                  offset="100%"
-                  stopColor="currentColor"
-                  stopOpacity="0.05"
-                />
-              </linearGradient>
-            </defs>
-            <path
-              d="M0,40 Q8,35 16,30 T32,25 T48,20 T64,15"
-              stroke="currentColor"
-              strokeWidth="2"
-              fill="none"
-            />
-            <path
-              d="M0,40 Q8,35 16,30 T32,25 T48,20 T64,15 L64,48 L0,48 Z"
-              fill={`url(#gradient-${title.replace(/\s+/g, "")})`}
-            />
-          </svg> */}
         </div>
       </div>
     </div>
@@ -182,59 +152,34 @@ const StatisticsCards = () => {
 
   const cards = [
     {
-      title: "Total Contributions",
+      title: "Total Revenue / Fees",
       value: cardData?.totalContributions,
-      icon: <FiDollarSign className="w-5 h-5" />,
-      description: "Overall numbers till date",
+      icon: <FiDollarSign className="w-6 h-6" />,
+      description: "Overall fees collected till date",
       bgColor: "bg-white",
       iconColor: "bg-purple-700/10 text-purple-700",
     },
-    // {
-    //   title: "Total Users",
-    //   value: cardData?.totalUsers,
-    //   icon: <FiUsers className="w-5 h-5" />,
-    //   description: "Overall numbers till date",
-    //   bgColor: "bg-white",
-    //   iconColor: "bg-orange-700/10 text-orange-700",
-    // },
-    // {
-    //   title: "Total Items Listed",
-    //   value: cardData?.totalItemListed,
-    //   icon: <FiPackage className="w-5 h-5" />,
-    //   description: "Overall numbers till date",
-    //   bgColor: "bg-white",
-    //   iconColor: "bg-sky-700/10 text-sky-700",
-    // },
     {
-      title: "Total Claimed Items",
+      title: "Total Students",
       value: cardData?.totalClaimedItems,
-      icon: <FiDollarSign className="w-5 h-5" />,
-      description: "Overall numbers till date",
+      icon: <FiUsers className="w-6 h-6" />,
+      description: "Enrolled students across all classes",
       bgColor: "bg-white",
       iconColor: "bg-green-700/10 text-green-700",
     },
-
     {
-      title: "Total Users",
+      title: "Total Staff & Teachers",
       value: cardData?.totalUsers,
-      icon: <FiUsers className="w-5 h-5" />,
-      description: "Overall numbers till date",
+      icon: <FiUsers className="w-6 h-6" />,
+      description: "Active staff members",
       bgColor: "bg-white",
       iconColor: "bg-orange-700/10 text-orange-700",
     },
-    // {
-    //   title: "Pending Requests",
-    //   value: cardData?.pendingRequests,
-    //   icon: <FiClock className="w-5 h-5" />,
-    //   description: "Overall numbers till date",
-    //   bgColor: "bg-white",
-    //   iconColor: "bg-red-700/10 text-red-700",
-    // },
     {
-      title: "Pending KYC Approval",
+      title: "Pending Admissions",
       value: cardData?.pendingKYCApproval,
-      icon: <FiClock className="w-5 h-5" />,
-      description: "Overall numbers till date",
+      icon: <FiClock className="w-6 h-6" />,
+      description: "Applications awaiting approval",
       bgColor: "bg-white",
       iconColor: "bg-indigo-700/10 text-indigo-700",
     },
@@ -242,28 +187,36 @@ const StatisticsCards = () => {
 
   const otherCards = [
     {
-      title: "Total Claimed Value",
+      title: "Outstanding Dues",
       value: cardData?.totalClaimedValue,
-      icon: <FiDollarSign className="w-5 h-5" />,
-      description: "Overall numbers till date",
+      icon: <FiDollarSign className="w-6 h-6" />,
+      description: "Pending fee collections",
       bgColor: "bg-white",
       iconColor: "bg-cyan-700/10 text-cyan-700",
     },
     {
-      title: "Total Available Items",
+      title: "Active Classes & Courses",
       value: cardData?.totalAvailableItems,
-      icon: <FiPackage className="w-5 h-5" />,
-      description: "Overall numbers till date",
+      icon: <FiPackage className="w-6 h-6" />,
+      description: "Total ongoing academic sessions",
       bgColor: "bg-white",
       iconColor: "bg-sky-700/10 text-sky-700",
     },
     {
-      title: "Total Deal Cancelled",
+      title: "Dropped Students",
       value: cardData?.totalDealCancelled,
-      icon: <RxCross1 className="w-5 h-5" />,
-      description: "Overall numbers till date",
+      icon: <RxCross1 className="w-6 h-6" />,
+      description: "Cancelled or withdrawn admissions",
       bgColor: "bg-white",
-      iconColor: "bg-blue-700/10 text-blue-700",
+      iconColor: "bg-red-700/10 text-red-700",
+    },
+    {
+      title: "Average Attendance",
+      value: cardData?.averageAttendance,
+      icon: <FiCheckCircle className="w-6 h-6" />,
+      description: "Overall daily student presence",
+      bgColor: "bg-white",
+      iconColor: "bg-emerald-700/10 text-emerald-700",
     },
   ];
 
@@ -283,7 +236,7 @@ const StatisticsCards = () => {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-4">
         {otherCards.map((card: any, index) => (
           <StatCard
             key={index}
