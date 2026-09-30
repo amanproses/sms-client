@@ -82,7 +82,7 @@ function LocationManagement( props: any) {
           {tabOptions.map((tab) => (
             <div className="border-b-4 border-primary">
             <button
-              key={tab.id}
+              key= {handleTabChange(tab.id) as any}
               onClick={() => handleTabChange(tab.id)}
               className={`px-4 md:px-6 lg:px-6 py-2 rounded-lg rounded-b-none! font-medium transition-colors cursor-pointer ${
                 activeTab === tab.id

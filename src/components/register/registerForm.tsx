@@ -37,15 +37,15 @@ function RegisterForm() {
       <div className="auth-container-content block! pt-0">
         <div className="auth-content ">
           <div>
-            <img
+            {/* <img
               src={`${publicPathName}/logoT.png`}
               className="h-16 mx-auto md:hidden"
-            />
+            /> */}
           </div>
           
           <div className="authHeader">Register Yourself</div>
 
-          <Stepper steps={stepperSteps} activeStep={getActiveStep()} onStepClick={handleStepClick} />
+          <Stepper title={""} steps={stepperSteps} activeStep={getActiveStep()} onStepClick={handleStepClick} />
 
           {(currentStep === REGISTRATION_STEP.PersonalDetail ||
             currentStep === REGISTRATION_STEP.ContactPersonDetail) && (

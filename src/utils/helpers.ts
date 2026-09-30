@@ -3,7 +3,39 @@ import toast from "react-hot-toast";
 import environment from "../environment";
 import config from "./config";
 import { MENU_PREFIX } from "./constants";
-import { format, isToday, isYesterday } from "date-fns";
+import { format, isToday, isYesterday, differenceInYears, differenceInMonths, differenceInDays } from "date-fns";
+
+export const calculateAge = (dobString: string | Date): string => {
+  if (!dobString) return "";
+  const dob = new Date(dobString);
+  if (isNaN(dob.getTime())) return "";
+
+  const now = new Date();
+  if (dob > now) return ""; // Handle future dates
+
+  const years = differenceInYears(now, dob);
+  
+  const dateAfterYears = new Date(dob);
+  dateAfterYears.setFullYear(dob.getFullYear() + years);
+  const months = differenceInMonths(now, dateAfterYears);
+  
+  const dateAfterMonths = new Date(dateAfterYears);
+  dateAfterMonths.setMonth(dateAfterYears.getMonth() + months);
+  const days = differenceInDays(now, dateAfterMonths);
+
+  const parts = [];
+  if (years > 0) parts.push(`${years} yr${years !== 1 ? 's' : ''}`);
+  if (months > 0) parts.push(`${months} mo${months !== 1 ? 's' : ''}`);
+  if (days > 0 || (years === 0 && months === 0)) parts.push(`${days} day${days !== 1 ? 's' : ''}`);
+
+  return parts.join(" ");
+};
+
+export const getMaxDateForAge = (minAge: number = 18): string => {
+  const date = new Date();
+  date.setFullYear(date.getFullYear() - minAge);
+  return format(date, "yyyy-MM-dd");
+};
 
 export const setLS = (key: string, data: any) => {
   localStorage.setItem(key, JSON.stringify(data));
