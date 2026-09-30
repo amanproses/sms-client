@@ -260,7 +260,7 @@ const Header = ({
         <div className="flex items-center gap-1 lg:gap-3">
           <div className="hidden sm:block">
             <CustomText className="font-medium ">
-              {user ? user.email : ""}
+              {user ? user.name : ""}
             </CustomText>
           </div>
           <div className="relative" ref={notificationRef}>
@@ -327,11 +327,14 @@ const Header = ({
             <div
               role="button"
               onClick={() => setOpen((prev) => !prev)}
-              className="btn h-8.5 sm:h-auto cursor-pointer p-2 rounded-3xl border-0 border-secondary/10"
+              className="btn btn-circle bg-primary text-white border-0 hover:bg-primary/90 flex items-center justify-center font-bold text-lg shadow-sm w-10 h-10 min-h-10"
             >
-              <FaRegUser className="w-4 h-4 md:w-6 md:h-6" />
+              {user?.name ? (
+                user.name.charAt(0).toUpperCase()
+              ) : (
+                <FaRegUser className="w-4 h-4 md:w-5 md:h-5" />
+              )}
             </div>
-
             {open && (
               <ul className="dropdown-content menu  absolute top-full right-0 z-100 mt-2 w-52 p-2 bg-base-100 shadow rounded-box">
                 {/* {userData?.roleId !== 1 && userData?.roleId !== 2 && ( */}
@@ -367,18 +370,6 @@ const Header = ({
               </ul>
             )}
           </div>
-          {/* <div className="dropdown dropdown-end">
-            <div  role="button" className="btn m-1 cursor-pointer p-2 rounded-lg border border-secondary/10 shadow-[3px_3px_5px_rgba(0,0,0,0.1),-3px_-3px_5px_rgba(255,255,255,0.7)]"><FaRegUser className="w-4 h-4 md:w-6 md:h-6" /></div>
-            <ul  className="dropdown-content menu bg-base-100 rounded-box z-[100] w-52 p-2 shadow-sm">
-              <li><a>Profile</a></li>
-              <li><a>Change Password</a></li>
-              <li><a>Logout</a></li>
-            </ul>
-          </div> */}
-          {/* <div>User</div> */}
-          {/* <div className="hidden lg:block">
-            <CustomText>{email}</CustomText>
-          </div> */}
         </div>
       </div>
     </>

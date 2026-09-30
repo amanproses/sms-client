@@ -215,9 +215,9 @@ export default function Sidebar({
             ) : (
               <div className="flex justify-between">
                 <div className="cursor-pointer p-3 w-60 h-16 bg-white">
-                  <Link href="/">
+                  {/* <Link href="/">
                     <Logo link={`${publicPathName}/logoT.png`} />
-                  </Link>
+                  </Link> */}
                 </div>
                 {/* {(user?.KYCStatus === "Approved" ||
                   user?.roleId === ROLE.SUPER_ADMIN ||
@@ -348,9 +348,9 @@ export default function Sidebar({
           >
             <div className="flex justify-between">
               <div className="cursor-pointer p-3 w-60 h-16">
-                <Link href="/">
+                {/* <Link href="/">
                   <Logo link={`${publicPathName}/logoT.png`} />
-                </Link>
+                </Link> */}
               </div>
               <div className="text-left sticky top-0 z-10 bg-pageBackground">
                 <HiOutlineBars3CenterLeft

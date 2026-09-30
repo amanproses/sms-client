@@ -110,10 +110,10 @@ function CreatePasswordForm({ setUserData, userData, setCurrentStep, currentStep
   return (
     <>
             <div>
-              <img
+              {/* <img
                 src={`${publicPathName}/logoT.png`}
                 className="h-16  mx-auto  md:hidden"
-              />
+              /> */}
             </div>
 
             <div className="relative">

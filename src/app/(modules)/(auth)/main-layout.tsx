@@ -54,11 +54,11 @@ function MainLayout({ children }: { children: React.ReactNode }) {
         {/* Top: Logo + portal label */}
         <div className="relative z-10">
           <div className="flex items-center gap-3">
-            <img
+            {/* <img
               src={logoT.src}
               alt="EduAdmin logo"
               className="h-12 object-contain object-left"
-            />
+            /> */}
           </div>
           <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/25 border border-primary/40 text-primary text-[11px] font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />

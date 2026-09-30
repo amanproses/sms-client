@@ -108,11 +108,11 @@ function LoginForm() {
     <>
       {/* Mobile: logo shown only on small screens */}
       <div className="md:hidden flex justify-center mb-6">
-        <img
+        {/* <img
           src={`${publicPathName}/logoT.png`}
           className="h-14 object-contain"
           alt="Logo"
-        />
+        /> */}
       </div>
 
       {/* Login Card */}
